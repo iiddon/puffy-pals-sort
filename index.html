@@ -19,13 +19,13 @@
 <style>
 :root{--ink:#2B3A55;--sub:#46597A;--mute:#5A6B88;--coral:#F06A5A;--coral-d:#C8473A;--card:#fff;--edge:#B5D6EA;--gold:#FFC93C;--p:72px}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:#CDE7F6;color:var(--ink);font:15px/1.4 'Fredoka',system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%;background:#CDE7F6;color:var(--ink);font:15px/1.4 'Fredoka',system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 svg{display:block}
 .bg{position:fixed;inset:0;overflow:hidden;z-index:0;transition:background .4s}
 .bg svg{position:absolute}
-#app{position:fixed;inset:0;z-index:1;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#app{position:fixed;inset:0;z-index:1;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .screen{position:absolute;inset:0;padding:inherit;display:none;animation:fadeIn .25s ease-out}
 .screen.on{display:flex}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -178,7 +178,7 @@ svg{display:block}
 
 <!-- GAME -->
 <style>
-#game{grid-template-rows:auto auto minmax(0,1fr) auto;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + 16px)}
+#game{overflow:hidden;touch-action:manipulation;overscroll-behavior:none;grid-template-rows:auto auto minmax(0,1fr) auto;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + 16px)}
 #game.on{display:grid}
 .gside{display:contents}
 .gtop{order:1;display:flex;align-items:center;gap:12px}
@@ -618,7 +618,7 @@ function startLevel(L) {
   const sp = levelSpec(L), r = sp.r;
   const stacks = genStacks(sp, r);
   let id = 0;
-  G = { L, sp, mode: S.mode, shelves: stacks.map(s => s.map(k => ({ id: id++, k, hidden: false }))), sel: null, moves: 0, undo: [], usedBoost: 0, done: {}, busy: 0, left: sp.pals, time: timeFor(sp, S.mode), paused: false };
+  G = { L, sp, mode: S.mode, shelves: stacks.map(s => s.map(k => ({ id: id++, k, hidden: false }))), sel: null, moves: 0, undo: [], usedBoost: 0, done: {}, busy: 0, clearing: new Set(), pending: [], left: sp.pals, time: timeFor(sp, S.mode), paused: false };
   const cand = shuffle(G.shelves.map((s, i) => i).filter(i => G.shelves[i].length >= 2), r).slice(0, sp.box);
   cand.forEach(i => { G.shelves[i][0].hidden = true; });
   sp.kinds.forEach(k => G.done[k] = false);
@@ -681,15 +681,19 @@ function shake(e) { e.classList.remove('shake'); void e.offsetWidth; e.classList
 let deepTold = false;
 
 $('board').addEventListener('click', e => {
-  if (!G || G.busy || modalOpen) return;
+  if (!G || G.busy || G.finished || modalOpen) return;
   clearHint();
   const pe = e.target.closest('.pal'), se = e.target.closest('.shelf');
   if (!se) return;
   const s = +se.dataset.s;
+  if (G.clearing.has(s)) return;
   if (G.sel != null) {
     const f = findPal(G.sel);
-    if (f.s === s) { setSel(null); return; }
-    if (G.shelves[s].length < 3) { move(G.sel, s); return; }
+    if (!f) { setSel(null); }
+    else {
+      if (f.s === s) { setSel(null); return; }
+      if (G.shelves[s].length < 3) { move(G.sel, s); return; }
+    }
   }
   const t = topOf(s);
   if (!t) { if (G.sel != null) setSel(null); return; }
@@ -701,49 +705,61 @@ $('board').addEventListener('click', e => {
   setSel(t.id);
 });
 
-async function flip(el, mutate, arc = 70) {
+/* Animations never block play: data changes at once, pictures catch up. */
+function flip(el, mutate, arc = 70) {
   const r0 = el.getBoundingClientRect();
+  el.getAnimations().forEach(a => a.cancel());
   mutate();
   const r1 = el.getBoundingClientRect();
   const dx = r0.left - r1.left, dy = r0.top - r1.top;
-  if (reduce || (!dx && !dy)) return;
-  const a = el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: `translate(${dx / 2}px,${dy / 2 - arc}px)`, offset: .5 }, { transform: 'translate(0,0)' }], { duration: arc ? 420 : 260, easing: 'ease-in-out' });
-  await a.finished.catch(() => {});
+  if (reduce || (!dx && !dy)) return Promise.resolve();
+  const a = el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: `translate(${dx / 2}px,${dy / 2 - arc}px)`, offset: .5 }, { transform: 'translate(0,0)' }], { duration: arc ? 380 : 240, easing: 'ease-in-out' });
+  return a.finished.catch(() => {});
 }
-async function move(id, to, isUndo) {
+function move(id, to, isUndo) {
   const f = findPal(id);
-  if (!f || f.j !== G.shelves[f.s].length - 1 || G.shelves[to].length >= 3) return;
-  G.busy++;
+  if (!f || f.j !== G.shelves[f.s].length - 1 || G.shelves[to].length >= 3 || G.clearing.has(to)) return;
   const el = elOf(id);
   setSel(null);
   G.shelves[f.s].pop(); G.shelves[to].push(f.p);
   if (!isUndo) G.undo.push({ id, from: f.s, to });
   if (G.plan && G.plan.length && G.plan[0][0] === f.s && G.plan[0][1] === to) G.plan.shift(); else G.plan = null;
   G.moves++; updSub(); SND.move();
-  await flip(el, () => slotEl(to, G.shelves[to].length - 1).appendChild(el));
+  const landed = flip(el, () => slotEl(to, G.shelves[to].length - 1).appendChild(el));
   revealTop(f.s); markDeep();
-  await checkShelf(to);
-  G.busy--;
-  checkWin();
+  checkShelf(to, landed);
 }
 function revealTop(s) {
   const p = topOf(s);
   if (p && p.hidden) { p.hidden = false; const e = elOf(p.id); e.classList.remove('hidden'); e.classList.add('reveal'); e.setAttribute('aria-label', CH[p.k][0]); SND.pop(); setTimeout(() => e.classList.remove('reveal'), 450); }
 }
-async function checkShelf(s) {
+function checkShelf(s, after) {
   const st = G.shelves[s];
-  if (!(st.length === 3 && st.every(p => p.k === st[0].k))) return;
+  if (!(st.length === 3 && st.every(p => p.k === st[0].k))) return false;
   const trio = st.slice();
   G.shelves[s] = [];
   G.undo = [];
-  await sendHome(trio);
+  G.clearing.add(s);
+  sendHome(trio, after).then(() => G.clearing.delete(s));
+  return true;
 }
-async function sendHome(trio) {
-  const k = trio[0].k, hs = $('gHouses').querySelector(`.house[data-k="${k}"]`);
+function sendHome(trio, after) {
+  const k = trio[0].k;
+  G.done[k] = true; G.left -= 3; updSub();
+  const job = Promise.resolve(after).then(() => flyHome(trio, k));
+  G.pending.push(job);
+  checkWin();
+  return job;
+}
+function flyHome(trio, k) {
+  if (!G || cur !== 'game') return;
+  const hs = $('gHouses').querySelector(`.house[data-k="${k}"]`);
   const hr = hs.getBoundingClientRect();
   SND.clear();
-  await Promise.all(trio.map((p, n) => new Promise(res => {
-    const el = elOf(p.id), r = el.getBoundingClientRect();
+  return Promise.all(trio.map((p, n) => new Promise(res => {
+    const el = elOf(p.id);
+    if (!el) { res(); return; }
+    const r = el.getBoundingClientRect();
     const fl = document.createElement('div');
     fl.className = 'flyer';
     fl.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
@@ -752,21 +768,20 @@ async function sendHome(trio) {
     el.remove();
     const dx = hr.left + hr.width / 2 - (r.left + r.width / 2), dy = hr.top + hr.height * .6 - (r.top + r.height / 2);
     if (reduce) { fl.remove(); res(); return; }
-    const a = fl.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${dx * .3}px,${dy * .3 - 80}px) scale(1.1) rotate(${n % 2 ? 12 : -12}deg)`, offset: .35 }, { transform: `translate(${dx}px,${dy}px) scale(.35)`, opacity: .6 }], { duration: 650 + n * 110, easing: 'ease-in', fill: 'forwards' });
+    const a = fl.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${dx * .3}px,${dy * .3 - 80}px) scale(1.1) rotate(${n % 2 ? 12 : -12}deg)`, offset: .35 }, { transform: `translate(${dx}px,${dy}px) scale(.35)`, opacity: .6 }], { duration: 600 + n * 100, easing: 'ease-in', fill: 'forwards' });
     a.finished.then(() => { fl.remove(); res(); }).catch(() => { fl.remove(); res(); });
-  })));
-  G.done[k] = true; G.left -= 3; updSub();
-  hs.classList.add('done', 'bump'); setTimeout(() => hs.classList.remove('bump'), 500);
+  }))).then(() => { hs.classList.add('done', 'bump'); setTimeout(() => hs.classList.remove('bump'), 500); });
 }
 function checkWin() {
   if (!G || G.left > 0 || G.finished) return;
   G.finished = true; stopTimer();
-  setTimeout(win, reduce ? 50 : 350);
+  const g = G;
+  Promise.all(g.pending).then(() => setTimeout(() => { if (G === g) win(); }, reduce ? 50 : 250));
 }
 
 /* boosters */
 $('gBoost').addEventListener('click', e => {
-  const b = e.target.closest('.bb'); if (!b || !G || G.busy || modalOpen) return;
+  const b = e.target.closest('.bb'); if (!b || !G || G.busy || G.finished || modalOpen) return;
   const id = b.dataset.b;
   if (G.mode === 'tantangan' && G.usedBoost >= 1) return;
   if (G.mode !== 'santai' && S.boost[id] <= 0) {
@@ -797,8 +812,8 @@ const BOOSTFN = {
     setSel(null);
     vis.forEach((p, i) => { p.k = ks[i]; const e = elOf(p.id); e.querySelector('use').setAttribute('href', '#p-' + p.k); e.setAttribute('aria-label', CH[p.k][0]); if (!reduce) e.animate([{ transform: 'rotate(0) scale(1)' }, { transform: 'rotate(180deg) scale(.6)' }, { transform: 'rotate(360deg) scale(1)' }], { duration: 450 }); });
     G.undo = []; G.plan = null; SND.pop();
-    G.busy++;
-    setTimeout(async () => { for (let s = 0; s < G.shelves.length; s++) await checkShelf(s); G.busy--; checkWin(); }, 470);
+    const spun = new Promise(r => setTimeout(r, reduce ? 0 : 460));
+    for (let s = 0; s < G.shelves.length; s++) checkShelf(s, spun);
     return true;
   },
   hint() {
@@ -817,10 +832,11 @@ const BOOSTFN = {
     setSel(null); G.undo = []; G.plan = null;
     const touched = new Set();
     trio.forEach(p => { const f = findPal(p.id); G.shelves[f.s].splice(f.j, 1); touched.add(f.s); });
-    G.busy++;
-    sendHome(trio).then(async () => {
-      for (const s of touched) await Promise.all(G.shelves[s].map((p, j) => flip(elOf(p.id), () => slotEl(s, j).appendChild(elOf(p.id)), 0)));
-      touched.forEach(revealTop); markDeep(); G.busy--; checkWin();
+    const els = trio.map(p => elOf(p.id));
+    sendHome(trio);
+    requestAnimationFrame(() => {
+      for (const s of touched) G.shelves[s].forEach((p, j) => { const e = elOf(p.id); if (e) flip(e, () => slotEl(s, j).appendChild(e), 0); });
+      touched.forEach(revealTop); markDeep();
     });
     return true;
   }
@@ -855,7 +871,7 @@ function solve() {
     }
     return null;
   }
-  const okm = m => m && G.shelves[m[0]].length && G.shelves[m[1]].length < 3 && !topOf(m[0]).hidden;
+  const okm = m => m && G.shelves[m[0]].length && G.shelves[m[1]].length < 3 && !G.clearing.has(m[1]) && !topOf(m[0]).hidden;
   if (!G.plan || !G.plan.length || !okm(G.plan[0])) G.plan = dfs(st, 0);
   const r = G.plan;
   return r && r.length ? { id: topOf(r[0][0]).id, to: r[0][1] } : null;
@@ -869,7 +885,7 @@ function bestMove() {
     if (!p || p.hidden) continue;
     for (let b = 0; b < G.shelves.length; b++) {
       const B = G.shelves[b];
-      if (b === a || B.length >= 3) continue;
+      if (b === a || B.length >= 3 || G.clearing.has(b)) continue;
       let score;
       if (!B.length) score = pure(A) ? -50 : 20;
       else if (pure(B) && B[0].k === p.k) score = B.length === 2 ? 100 : 60;
@@ -948,6 +964,15 @@ ${newChar ? `<div style="display:flex;align-items:center;gap:12px;background:#FF
     s.querySelector('#home').onclick = () => { closeModal(); G = null; go('home'); };
   });
 }
+
+/* ---------- keep the page still ---------- */
+document.addEventListener('touchmove', e => { const sc = e.target.closest && e.target.closest('.screen.scroll'); if (!sc || sc.scrollHeight <= sc.clientHeight + 1) e.preventDefault(); }, { passive: false });
+document.addEventListener('gesturestart', e => e.preventDefault());
+const keepStill = () => { if (window.scrollY || window.scrollX) window.scrollTo(0, 0); if (document.documentElement.scrollTop) document.documentElement.scrollTop = 0; if (document.body.scrollTop) document.body.scrollTop = 0; $('app').scrollTop = 0; if (cur === 'game') $('game').scrollTop = 0; };
+window.addEventListener('scroll', keepStill, { passive: true });
+$('app').addEventListener('scroll', keepStill, { passive: true });
+$('game').addEventListener('scroll', keepStill, { passive: true });
+document.addEventListener('focusin', keepStill);
 
 /* ---------- boot ---------- */
 sprite();
