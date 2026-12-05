@@ -185,6 +185,7 @@ svg{display:block}
 .gtop .mid{flex:1;text-align:center}
 .gtop .mid b{display:block;font-size:22px;line-height:1.1}
 .gtop .mid span{font-size:13px;color:var(--sub)}
+.gtop .badge-sulit{display:inline-block;width:auto}
 .timer{font-variant-numeric:tabular-nums;padding:6px 14px}
 .timer.low{background:#FFE1DD;color:#B32A20;animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.06)}}
@@ -198,18 +199,21 @@ svg{display:block}
 .house.done .ck{display:grid}
 .house.bump{animation:bump .45s ease-out}
 @keyframes bump{40%{transform:scale(1.2)}}
-.board{order:3;position:relative;display:grid;align-content:center;column-gap:clamp(12px,3vw,32px);row-gap:clamp(8px,1.6vh,18px);padding:clamp(10px,2vw,24px)}
-.shelf{position:relative;display:flex;flex-direction:column;align-items:center}
-.shelf .hit{position:absolute;inset:-6px;border:0;background:transparent;border-radius:18px;z-index:0}
-.shelf.hint .hit,.shelf.can .hit{background:rgba(255,255,255,.35)}
-.shelf.hint .hit{outline:3px dashed var(--coral);animation:pulse 1s infinite}
-.slots{position:relative;z-index:1;display:flex;gap:calc(var(--p)*.04);pointer-events:none}
-.slot{width:calc(var(--p)*1.02);height:calc(var(--p)*1.06);display:flex;align-items:flex-end;justify-content:center}
-.shelf .plank{position:relative;z-index:1;height:calc(var(--p)*.2);pointer-events:none}
-.shelf .plank::before{content:'';position:absolute;bottom:0;width:calc(var(--p)*.16);height:calc(var(--p)*.95);border-radius:8px 8px 4px 4px;background:linear-gradient(90deg,#E39F6E,#F6C9A2,#E39F6E);box-shadow:0 4px 0 #C9845A}
-.shelf.L .plank::before{left:calc(var(--p)*-.1)}.shelf.R .plank::before{right:calc(var(--p)*-.1)}
+.board{order:3;position:relative;touch-action:none;margin:0 calc(-1 * (env(safe-area-inset-right) + 16px)) 0 calc(-1 * (env(safe-area-inset-left) + 16px))}
+.shelf{position:absolute;top:0;display:flex;flex-direction:column}
+.shelf.L{left:0}.shelf.R{right:0}
+.shelf .hit{position:absolute;inset:-6px 0 -4px;border:0;background:transparent;z-index:0}
+.shelf.L .hit{border-radius:0 16px 16px 0}.shelf.R .hit{border-radius:16px 0 0 16px}
+.shelf.can .hit{background:rgba(255,255,255,.32)}
+.shelf.hint .hit,.shelf.over .hit{background:rgba(240,106,90,.16);outline:3px dashed var(--coral);outline-offset:-3px}
+.shelf.hint .hit{animation:pulse 1s infinite}
+.slots{position:relative;z-index:1;display:flex;pointer-events:none}
+.shelf.L .slots{padding:0 14px 0 4px}.shelf.R .slots{padding:0 4px 0 14px}
+.slot{width:var(--sw);height:calc(var(--p)*1.06);flex-shrink:0;display:flex;align-items:flex-end;justify-content:center}
+.shelf .plank{position:relative;z-index:1;height:clamp(8px,calc(var(--p)*.16),16px);pointer-events:none}
+.shelf.L .plank{border-radius:0 10px 10px 0}.shelf.R .plank{border-radius:10px 0 0 10px}
 .pal.deep{cursor:default}
-.pal{pointer-events:auto;width:var(--p);height:var(--p);border:0;padding:0;background:none;position:relative;transition:transform .18s}
+.pal{pointer-events:auto;flex-shrink:0;width:var(--p);height:var(--p);border:0;padding:0;background:none;position:relative;transition:transform .18s}
 .pal svg{width:100%;height:100%;animation:puff 2.4s ease-in-out infinite;animation-delay:var(--d,0s);transform-origin:50% 92%}
 .pal.sel{transform:translateY(-22%);z-index:3}
 .pal.sel svg{animation:hop .55s ease-in-out infinite;filter:drop-shadow(0 0 5px var(--gold)) drop-shadow(0 0 2px var(--gold))}
@@ -228,7 +232,9 @@ svg{display:block}
 .bb .n.free{background:#2E8A4A}
 .bb:disabled{opacity:.45}
 .flyer{position:fixed;z-index:50;pointer-events:none}
-@media (orientation:landscape) and (min-width:900px){
+.flyer.dragging{z-index:55;filter:drop-shadow(0 12px 10px rgba(43,58,85,.35))}
+.flyer svg{width:100%;height:100%}
+@media (orientation:landscape) and (min-width:640px){
   #game{grid-template-columns:300px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:20px}
   .gside{display:flex;flex-direction:column;gap:16px;min-height:0}
   .gtop .mid{text-align:left}
@@ -236,9 +242,16 @@ svg{display:block}
   .gtop .mid span{display:block;font-size:13px}
   .houses{background:rgba(255,255,255,.55);border-radius:26px;padding:12px 8px}
   .boost{margin-top:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .board{background:rgba(255,255,255,.4);border-radius:36px}
+  .board{margin:0}
 }
-@media (orientation:portrait),(max-width:899px){.board{background:rgba(255,255,255,.4);border-radius:32px}}
+@media (orientation:landscape) and (max-height:520px){
+  #game{grid-template-columns:240px minmax(0,1fr);gap:12px}
+  .gside{gap:8px}
+  .houses{padding:6px 4px;gap:2px}
+  .house{width:42px}.house svg.h{width:42px;height:39px}.house .pal-ico{left:11px;top:19px;--s:20px}
+  .bb{padding:4px 2px;font-size:12px}.bb svg{width:20px;height:20px}
+  .gtop .icon-btn{width:40px;height:40px}
+}
 @media(max-width:560px){.house{width:52px}.house svg.h{width:52px;height:48px}.house .pal-ico{left:14px;top:23px;--s:24px}.gtop .mid b{font-size:20px}}
 </style>
 <section class="screen" id="game">
@@ -438,8 +451,8 @@ const unlockAt = k => { const i = REWARDS.indexOf(k); return i < 0 ? 1 : (i + 1)
 function tier(L) {
   if (L <= 10) return { name: 'Pemula', k: 4, box: 0, idx: 0, lo: 1, hi: 10 };
   if (L <= 30) return { name: 'Menengah', k: 6, box: 2, idx: 1, lo: 11, hi: 30 };
-  if (L <= 80) return { name: 'Mahir', k: 8, box: 4, idx: 2, lo: 31, hi: 80 };
-  return { name: 'Ahli', k: 10, box: 6, idx: 3, lo: 81, hi: 120 };
+  if (L <= 80) return { name: 'Mahir', k: 7, box: 3, idx: 2, lo: 31, hi: 80 };
+  return { name: 'Ahli', k: 8, box: 4, idx: 3, lo: 81, hi: 120 };
 }
 const isSulit = L => L % 5 === 0;
 function team() {
@@ -453,13 +466,13 @@ function levelSpec(L) {
   const tm = team().filter(k => un.includes(k));
   const rest = shuffle(un.filter(k => !tm.includes(k)), r);
   const kinds = tm.concat(rest).slice(0, tr.k);
-  const shelves = tr.k + 2;
+  const shelves = 10;
   const box = Math.min(shelves - 2, tr.box + (isSulit(L) ? 2 : 0));
-  return { L, tr, kinds, shelves, box, pals: kinds.length * 3, r };
+  return { L, tr, kinds, shelves, box, pals: kinds.length * 6, r };
 }
 function timeFor(sp, mode) {
   if (mode === 'santai') return 0;
-  let t = 45 + sp.pals * 5;
+  let t = 45 + sp.pals * 7;
   if (mode === 'tantangan') t *= .55;
   if (isSulit(sp.L)) t *= .85;
   return Math.round(t / 5) * 5;
@@ -519,11 +532,11 @@ function showHelp() {
   modal(`<div class="ttl">Cara Main</div><ol class="help">
 <li>Ketuk boneka untuk memilihnya. Boneka yang dipilih terangkat dan bersinar.</li>
 <li>Hanya boneka di <b>ujung rak</b> yang bisa dipindah: rak kiri dari ujung kanan, rak kanan dari ujung kiri.</li>
-<li>Ketuk rak lain yang masih punya tempat kosong untuk memindahkannya.</li>
-<li>Kumpulkan 3 boneka yang sama di satu rak, lalu mereka pulang ke rumahnya.</li>
+<li>Ketuk rak lain yang masih punya tempat kosong, atau seret bonekanya langsung ke rak tujuan.</li>
+<li>Penuhi satu rak dengan 6 boneka yang sama, lalu mereka pulang ke rumahnya.</li>
 <li>Kotak <b>?</b> terbuka saat boneka di depannya dipindahkan.</li>
 <li>Pulangkan semua boneka untuk menyelesaikan level. Makin sedikit langkah, makin banyak bintang.</li>
-<li>Booster: <b>Undo</b> membatalkan langkah, <b>Acak</b> mengacak boneka, <b>Petunjuk</b> menunjukkan langkah bagus, <b>Magnet</b> memulangkan satu set.</li>
+<li>Booster: <b>Undo</b> membatalkan langkah, <b>Acak</b> mengacak boneka, <b>Petunjuk</b> menunjukkan langkah bagus, <b>Magnet</b> memulangkan 6 boneka sama yang terlihat.</li>
 <li>Setiap 10 level kamu menyelesaikan satu rumah dan bisa membuka karakter baru.</li>
 </ol><div class="acts"><button class="btn" id="ok">Mengerti</button></div>`, s => s.querySelector('#ok').onclick = closeModal);
 }
@@ -594,25 +607,30 @@ $('mModes').addEventListener('click', e => { const b = e.target.closest('.mc'); 
 $('mStart').onclick = () => { S.mode = modeSel; save(); startLevel(Math.min(S.level, MAXL)); };
 
 /* ---------- GAME ---------- */
-/* Each shelf is a stack: index 0 sits against the outer bookend, the last item is the end nearest the middle.
-   Left-column shelves open to the right, right-column shelves open to the left. Only the end pal can move. */
+/* 10 shelves: even index = left side (open to the right), odd index = right side (open to the left).
+   Each shelf is a stack of up to CAP pals; index 0 sits at the screen edge, the last one is the open end.
+   Only the open-end pal moves. CAP identical pals on one shelf go home. */
+const CAP = 6, SHELVES = 10;
 let G = null, timerI = null;
 const side = s => s % 2;
 function genStacks(sp, r) {
+  let st;
   for (let tries = 0; tries < 400; tries++) {
-    const st = shuffle(sp.kinds.map(k => [k, k, k]).concat([[], []]), r);
+    st = sp.kinds.map(k => Array(CAP).fill(k));
+    while (st.length < SHELVES) st.push([]);
+    shuffle(st, r);
     let last = null;
-    for (let n = 0; n < sp.pals * 8; n++) {
+    for (let n = 0; n < sp.pals * 10; n++) {
       const from = st.map((x, i) => i).filter(i => st[i].length);
       const a = from[Math.floor(r() * from.length)];
-      const to = st.map((x, i) => i).filter(i => i !== a && st[i].length < 3 && !(last && last[0] === i && last[1] === a));
+      const to = st.map((x, i) => i).filter(i => i !== a && st[i].length < CAP && !(last && last[0] === i && last[1] === a));
       if (!to.length) continue;
       const b = to[Math.floor(r() * to.length)];
       st[b].push(st[a].pop()); last = [a, b];
     }
-    if (st.every(x => !(x.length === 3 && x[0] === x[1] && x[1] === x[2]))) return st;
+    if (st.every(x => !(x.length === CAP && x.every(k => k === x[0])))) return st;
   }
-  return null;
+  return st;
 }
 function startLevel(L) {
   const sp = levelSpec(L), r = sp.r;
@@ -628,6 +646,7 @@ function startLevel(L) {
   $('gBack').innerHTML = ico('back', 24, '#2B3A55', 2.6);
   $('gTitle').innerHTML = 'Level ' + L + (isSulit(L) ? ' <span class="badge-sulit" style="vertical-align:middle">SULIT</span>' : '');
   renderHouses(); renderBoard(); renderBoost(); updSub();
+  requestAnimationFrame(fit);
   startTimer();
 }
 function updSub() { $('gSub').textContent = 'Mode ' + MODES[G.mode].name + ' · ' + G.left + ' boneka · ' + G.moves + ' langkah'; }
@@ -637,24 +656,40 @@ function renderHouses() {
 function palEl(p) {
   return `<button class="pal${p.hidden ? ' hidden' : ''}" data-id="${p.id}" style="--d:${(p.id * .37 % 2.4).toFixed(2)}s" aria-label="${p.hidden ? 'Kotak misteri' : CH[p.k][0]}">${palSvg(p.k)}<span class="box" aria-hidden="true">?</span></button>`;
 }
-const slotEl = (s, j) => shelfEl(s).querySelectorAll('.slot')[side(s) ? 2 - j : j];
+const slotEl = (s, j) => shelfEl(s).querySelectorAll('.slot')[side(s) ? CAP - 1 - j : j];
 function renderBoard() {
   $('board').innerHTML = G.shelves.map((st, i) => {
-    const cells = [0, 1, 2].map(d => { const p = st[side(i) ? 2 - d : d]; return `<div class="slot">${p ? palEl(p) : ''}</div>`; }).join('');
-    return `<div class="shelf ${side(i) ? 'R' : 'L'}" data-s="${i}"><button class="hit" aria-label="Rak ${i + 1}"></button><div class="slots">${cells}</div><div class="plank"></div></div>`;
+    const cells = [...Array(CAP).keys()].map(d => { const p = st[side(i) ? CAP - 1 - d : d]; return `<div class="slot">${p ? palEl(p) : ''}</div>`; }).join('');
+    return `<div class="shelf ${side(i) ? 'R' : 'L'}" data-s="${i}"><button class="hit" aria-label="Rak ${side(i) ? 'kanan' : 'kiri'} ${Math.floor(i / 2) + 1}"></button><div class="slots">${cells}</div><div class="plank"></div></div>`;
   }).join('');
   markDeep(); fit();
 }
 function markDeep() {
   G.shelves.forEach(st => st.forEach((p, j) => { const e = elOf(p.id); if (e) e.classList.toggle('deep', j < st.length - 1); }));
 }
+/* Shelves alternate down the screen. When the board is tall enough, each shelf may reach past the middle,
+   because the shelf beside it sits half a row lower. That keeps the pals large on a phone. */
 function fit() {
   if (!G || cur !== 'game') return;
-  const b = $('board'), n = G.shelves.length, W = b.clientWidth, H = b.clientHeight, c = 2, rows = Math.ceil(n / c), cs = getComputedStyle(b);
-  const padX = parseFloat(cs.paddingLeft) * 2, padY = parseFloat(cs.paddingTop) * 2, cg = parseFloat(cs.columnGap), rg = parseFloat(cs.rowGap);
-  const pw = (W - padX - cg) / c / 3.3, ph = (H - padY - rg * (rows - 1)) / rows / 1.32;
-  b.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
-  b.style.setProperty('--p', Math.max(30, Math.floor(Math.min(pw, ph, 130))) + 'px');
+  const b = $('board'), BW = b.clientWidth, BH = b.clientHeight;
+  if (!BW || !BH) return;
+  const rows = SHELVES / 2, hOf = p => p * 1.26 + 8;
+  let best = null;
+  for (let f = .74; f >= .44; f -= .01) {
+    const sw = Math.floor(BW * f), slot = (sw - 18) / CAP, over = 2 * sw > BW - 8;
+    const pv = over ? (BH / (rows - 1 + 1.5 + 1) - 8) / 1.26 * 2 / 2 : 0;
+    // vertical limits: shelves on the same side are `step` apart, and when shelves overlap sideways
+    // the neighbouring shelf is only step/2 away.
+    let p = Math.min(slot * 1.45, 130);
+    for (let i = 0; i < 30; i++) { const step = (BH - hOf(p) - 4) / (rows - .5); if ((over ? step / 2 : step) >= hOf(p) + 2) break; p *= .95; }
+    if (!best || p > best.p + .5) best = { sw, slot, p, step: (BH - hOf(p) - 4) / (rows - .5) };
+  }
+  b.style.setProperty('--p', Math.floor(best.p) + 'px');
+  b.style.setProperty('--sw', best.slot.toFixed(1) + 'px');
+  b.querySelectorAll('.shelf').forEach((el, i) => {
+    el.style.top = Math.round(Math.floor(i / 2) * best.step + (side(i) ? best.step / 2 : 0)) + 'px';
+    el.style.width = best.sw + 'px';
+  });
 }
 new ResizeObserver(fit).observe($('board'));
 function renderBoost() {
@@ -667,6 +702,7 @@ const findPal = id => { for (let s = 0; s < G.shelves.length; s++) { const j = G
 const elOf = id => $('board').querySelector(`.pal[data-id="${id}"]`);
 const shelfEl = s => $('board').querySelector(`.shelf[data-s="${s}"]`);
 const topOf = s => G.shelves[s][G.shelves[s].length - 1];
+const canTake = (s, from) => s !== from && G.shelves[s].length < CAP && !G.clearing.has(s);
 function setSel(id) {
   $('board').querySelectorAll('.pal.sel').forEach(e => e.classList.remove('sel'));
   $('board').querySelectorAll('.shelf.can').forEach(e => e.classList.remove('can'));
@@ -674,14 +710,16 @@ function setSel(id) {
   if (id == null) return;
   elOf(id).classList.add('sel');
   const f = findPal(id);
-  G.shelves.forEach((st, i) => { if (i !== f.s && st.length < 3) shelfEl(i).classList.add('can'); });
+  G.shelves.forEach((st, i) => { if (canTake(i, f.s)) shelfEl(i).classList.add('can'); });
 }
 function clearHint() { $('board').querySelectorAll('.hint').forEach(e => e.classList.remove('hint')); }
 function shake(e) { e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake'); }
-let deepTold = false;
+let deepTold = false, ignoreClick = false;
+const blocked = () => !G || G.busy || G.finished || modalOpen;
 
+/* tap: pick the end pal, then tap a shelf */
 $('board').addEventListener('click', e => {
-  if (!G || G.busy || G.finished || modalOpen) return;
+  if (ignoreClick || blocked()) return;
   clearHint();
   const pe = e.target.closest('.pal'), se = e.target.closest('.shelf');
   if (!se) return;
@@ -689,10 +727,10 @@ $('board').addEventListener('click', e => {
   if (G.clearing.has(s)) return;
   if (G.sel != null) {
     const f = findPal(G.sel);
-    if (!f) { setSel(null); }
+    if (!f) setSel(null);
     else {
       if (f.s === s) { setSel(null); return; }
-      if (G.shelves[s].length < 3) { move(G.sel, s); return; }
+      if (canTake(s, f.s)) { move(G.sel, s); return; }
     }
   }
   const t = topOf(s);
@@ -705,27 +743,85 @@ $('board').addEventListener('click', e => {
   setSel(t.id);
 });
 
+/* drag and drop: press a shelf, drag its end pal, drop on another shelf */
+let down = null, drag = null;
+$('board').addEventListener('pointerdown', e => {
+  if (blocked() || drag) return;
+  const se = e.target.closest('.shelf'); if (!se) return;
+  down = { s: +se.dataset.s, x: e.clientX, y: e.clientY, id: e.pointerId };
+});
+$('board').addEventListener('pointermove', e => {
+  if (!down || down.id !== e.pointerId) return;
+  if (!drag) {
+    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) < 10) return;
+    const t = topOf(down.s);
+    if (blocked() || !t || t.hidden || G.clearing.has(down.s)) { down = null; return; }
+    startDrag(t, down.s, e);
+  }
+  dragTo(e);
+});
+function startDrag(p, s, e) {
+  clearHint(); setSel(null);
+  const el = elOf(p.id), r = el.getBoundingClientRect();
+  el.getAnimations().forEach(a => a.cancel());
+  const gh = document.createElement('div');
+  gh.className = 'flyer dragging';
+  gh.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+  gh.innerHTML = palSvg(p.k);
+  document.body.appendChild(gh);
+  el.style.visibility = 'hidden';
+  drag = { p, s, el, gh, r, ox: e.clientX - r.left, oy: e.clientY - r.top, over: null };
+  try { $('board').setPointerCapture(e.pointerId); } catch (_) {}
+  G.shelves.forEach((st, i) => { if (canTake(i, s)) shelfEl(i).classList.add('can'); });
+  SND.pick();
+}
+function dragTo(e) {
+  const d = drag;
+  d.gh.style.transform = `translate(${e.clientX - d.ox - d.r.left}px,${e.clientY - d.oy - d.r.top}px) scale(1.12) rotate(-6deg)`;
+  const under = document.elementFromPoint(e.clientX, e.clientY), se = under && under.closest ? under.closest('.shelf') : null;
+  const t = se && canTake(+se.dataset.s, d.s) ? +se.dataset.s : null;
+  if (t !== d.over) {
+    if (d.over != null) shelfEl(d.over).classList.remove('over');
+    d.over = t;
+    if (t != null) shelfEl(t).classList.add('over');
+  }
+}
+function endDrag() {
+  down = null;
+  if (!drag) return;
+  const d = drag; drag = null;
+  ignoreClick = true; setTimeout(() => { ignoreClick = false; }, 60);
+  $('board').querySelectorAll('.shelf.can,.shelf.over').forEach(x => x.classList.remove('can', 'over'));
+  const gr = d.gh.getBoundingClientRect();
+  d.gh.remove(); d.el.style.visibility = '';
+  if (d.over != null && G && findPal(d.p.id)) { move(d.p.id, d.over, false, gr); return; }
+  SND.bad();
+  if (!reduce) d.el.animate([{ transform: `translate(${gr.left - d.r.left}px,${gr.top - d.r.top}px)` }, { transform: 'translate(0,0)' }], { duration: 220, easing: 'ease-out' });
+}
+$('board').addEventListener('pointerup', endDrag);
+$('board').addEventListener('pointercancel', endDrag);
+
 /* Animations never block play: data changes at once, pictures catch up. */
-function flip(el, mutate, arc = 70) {
-  const r0 = el.getBoundingClientRect();
+function flip(el, mutate, arc = 70, from) {
+  const r0 = from || el.getBoundingClientRect();
   el.getAnimations().forEach(a => a.cancel());
   mutate();
   const r1 = el.getBoundingClientRect();
-  const dx = r0.left - r1.left, dy = r0.top - r1.top;
+  const dx = r0.left + r0.width / 2 - (r1.left + r1.width / 2), dy = r0.top + r0.height / 2 - (r1.top + r1.height / 2);
   if (reduce || (!dx && !dy)) return Promise.resolve();
-  const a = el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: `translate(${dx / 2}px,${dy / 2 - arc}px)`, offset: .5 }, { transform: 'translate(0,0)' }], { duration: arc ? 380 : 240, easing: 'ease-in-out' });
+  const a = el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: `translate(${dx / 2}px,${dy / 2 - arc}px)`, offset: .5 }, { transform: 'translate(0,0)' }], { duration: arc ? 380 : 220, easing: 'ease-in-out' });
   return a.finished.catch(() => {});
 }
-function move(id, to, isUndo) {
+function move(id, to, isUndo, fromRect) {
   const f = findPal(id);
-  if (!f || f.j !== G.shelves[f.s].length - 1 || G.shelves[to].length >= 3 || G.clearing.has(to)) return;
+  if (!f || f.j !== G.shelves[f.s].length - 1 || !canTake(to, f.s)) return;
   const el = elOf(id);
   setSel(null);
   G.shelves[f.s].pop(); G.shelves[to].push(f.p);
   if (!isUndo) G.undo.push({ id, from: f.s, to });
   if (G.plan && G.plan.length && G.plan[0][0] === f.s && G.plan[0][1] === to) G.plan.shift(); else G.plan = null;
   G.moves++; updSub(); SND.move();
-  const landed = flip(el, () => slotEl(to, G.shelves[to].length - 1).appendChild(el));
+  const landed = flip(el, () => slotEl(to, G.shelves[to].length - 1).appendChild(el), fromRect ? 0 : 70, fromRect);
   revealTop(f.s); markDeep();
   checkShelf(to, landed);
 }
@@ -735,28 +831,28 @@ function revealTop(s) {
 }
 function checkShelf(s, after) {
   const st = G.shelves[s];
-  if (!(st.length === 3 && st.every(p => p.k === st[0].k))) return false;
-  const trio = st.slice();
+  if (!(st.length === CAP && st.every(p => p.k === st[0].k))) return false;
+  const set = st.slice();
   G.shelves[s] = [];
   G.undo = [];
   G.clearing.add(s);
-  sendHome(trio, after).then(() => G.clearing.delete(s));
+  sendHome(set, after).then(() => G && G.clearing.delete(s));
   return true;
 }
-function sendHome(trio, after) {
-  const k = trio[0].k;
-  G.done[k] = true; G.left -= 3; updSub();
-  const job = Promise.resolve(after).then(() => flyHome(trio, k));
+function sendHome(set, after) {
+  const k = set[0].k;
+  G.done[k] = true; G.left -= set.length; updSub();
+  const job = Promise.resolve(after).then(() => flyHome(set, k));
   G.pending.push(job);
   checkWin();
   return job;
 }
-function flyHome(trio, k) {
+function flyHome(set, k) {
   if (!G || cur !== 'game') return;
   const hs = $('gHouses').querySelector(`.house[data-k="${k}"]`);
   const hr = hs.getBoundingClientRect();
   SND.clear();
-  return Promise.all(trio.map((p, n) => new Promise(res => {
+  return Promise.all(set.map((p, n) => new Promise(res => {
     const el = elOf(p.id);
     if (!el) { res(); return; }
     const r = el.getBoundingClientRect();
@@ -768,7 +864,7 @@ function flyHome(trio, k) {
     el.remove();
     const dx = hr.left + hr.width / 2 - (r.left + r.width / 2), dy = hr.top + hr.height * .6 - (r.top + r.height / 2);
     if (reduce) { fl.remove(); res(); return; }
-    const a = fl.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${dx * .3}px,${dy * .3 - 80}px) scale(1.1) rotate(${n % 2 ? 12 : -12}deg)`, offset: .35 }, { transform: `translate(${dx}px,${dy}px) scale(.35)`, opacity: .6 }], { duration: 600 + n * 100, easing: 'ease-in', fill: 'forwards' });
+    const a = fl.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${dx * .3}px,${dy * .3 - 70}px) scale(1.1) rotate(${n % 2 ? 12 : -12}deg)`, offset: .35 }, { transform: `translate(${dx}px,${dy}px) scale(.3)`, opacity: .6 }], { duration: 560 + n * 70, easing: 'ease-in', fill: 'forwards' });
     a.finished.then(() => { fl.remove(); res(); }).catch(() => { fl.remove(); res(); });
   }))).then(() => { hs.classList.add('done', 'bump'); setTimeout(() => hs.classList.remove('bump'), 500); });
 }
@@ -781,7 +877,7 @@ function checkWin() {
 
 /* boosters */
 $('gBoost').addEventListener('click', e => {
-  const b = e.target.closest('.bb'); if (!b || !G || G.busy || G.finished || modalOpen) return;
+  const b = e.target.closest('.bb'); if (!b || blocked()) return;
   const id = b.dataset.b;
   if (G.mode === 'tantangan' && G.usedBoost >= 1) return;
   if (G.mode !== 'santai' && S.boost[id] <= 0) {
@@ -800,7 +896,7 @@ const BOOSTFN = {
     const u = G.undo.pop();
     if (!u) { toast('Belum ada langkah yang bisa dibatalkan.'); return false; }
     const t = topOf(u.to);
-    if (!t || t.id !== u.id || G.shelves[u.from].length >= 3) { G.undo = []; toast('Langkah itu tidak bisa dibatalkan.'); return false; }
+    if (!t || t.id !== u.id || !canTake(u.from, u.to)) { G.undo = []; toast('Langkah itu tidak bisa dibatalkan.'); return false; }
     move(u.id, u.from, true);
     return true;
   },
@@ -826,14 +922,13 @@ const BOOSTFN = {
   magnet() {
     const by = {};
     G.shelves.forEach(st => st.forEach(p => { if (!p.hidden) (by[p.k] = by[p.k] || []).push(p); }));
-    const k = Object.keys(by).filter(k => by[k].length >= 3).sort((a, b) => by[b].length - by[a].length)[0];
-    if (!k) { toast('Belum ada 3 boneka sama yang terlihat.'); return false; }
-    const trio = by[k].slice(0, 3);
+    const k = Object.keys(by).filter(k => by[k].length >= CAP).sort((a, b) => by[b].length - by[a].length)[0];
+    if (!k) { toast('Belum ada ' + CAP + ' boneka sama yang terlihat. Buka dulu kotak ?.'); return false; }
+    const set = by[k].slice(0, CAP);
     setSel(null); G.undo = []; G.plan = null;
     const touched = new Set();
-    trio.forEach(p => { const f = findPal(p.id); G.shelves[f.s].splice(f.j, 1); touched.add(f.s); });
-    const els = trio.map(p => elOf(p.id));
-    sendHome(trio);
+    set.forEach(p => { const f = findPal(p.id); G.shelves[f.s].splice(f.j, 1); touched.add(f.s); });
+    sendHome(set);
     requestAnimationFrame(() => {
       for (const s of touched) G.shelves[s].forEach((p, j) => { const e = elOf(p.id); if (e) flip(e, () => slotEl(s, j).appendChild(e), 0); });
       touched.forEach(revealTop); markDeep();
@@ -841,23 +936,31 @@ const BOOSTFN = {
     return true;
   }
 };
+/* Hint: a depth-first search with good-move ordering, time-boxed; the plan is kept while the player follows it. */
 function solve() {
-  let st = G.shelves.map(x => x.map(p => p.k));
-  const seen = new Set(); let nodes = 0;
+  const st = G.shelves.map(x => x.map(p => p.k));
+  const seen = new Set(), t0 = performance.now();
+  let nodes = 0;
   const pure = x => x.every(k => k === x[0]);
   const key = t => t.map(x => x.join(',')).sort().join('|');
   function dfs(t, d) {
     if (t.every(x => !x.length)) return [];
-    if (++nodes > 80000 || d > 220) return null;
+    if (++nodes % 500 === 0 && performance.now() - t0 > 450) return null;
+    if (d > 400) return null;
     const k = key(t); if (seen.has(k)) return null; seen.add(k);
     const ms = [];
     for (let a = 0; a < t.length; a++) {
       const A = t[a]; if (!A.length) continue;
       const top = A[A.length - 1];
+      let run = 1; while (run < A.length && A[A.length - 1 - run] === top) run++;
       for (let b = 0; b < t.length; b++) {
-        const B = t[b]; if (b === a || B.length >= 3) continue;
+        const B = t[b]; if (b === a || B.length >= CAP || G.clearing.has(b)) continue;
         if (!B.length && pure(A)) continue;
-        let sc = !B.length ? 20 : pure(B) && B[0] === top ? (B.length === 2 ? 100 : 60) : B[B.length - 1] === top ? 10 : 1;
+        let sc;
+        if (!B.length) sc = 20 - run * 3;
+        else if (pure(B) && B[0] === top) sc = 40 + B.length * 12;
+        else if (B[B.length - 1] === top) sc = 15;
+        else sc = 1 - run * 2;
         if (pure(A) && A.length > 1) sc -= 40;
         ms.push([sc, a, b]);
       }
@@ -865,16 +968,17 @@ function solve() {
     ms.sort((x, y) => y[0] - x[0]);
     for (const [, a, b] of ms) {
       const n = t.map(x => x.slice()); n[b].push(n[a].pop());
-      if (n[b].length === 3 && pure(n[b])) n[b] = [];
+      if (n[b].length === CAP && pure(n[b])) n[b] = [];
       const r = dfs(n, d + 1);
       if (r) return [[a, b]].concat(r);
+      if (nodes % 500 === 0 && performance.now() - t0 > 450) return null;
     }
     return null;
   }
-  const okm = m => m && G.shelves[m[0]].length && G.shelves[m[1]].length < 3 && !G.clearing.has(m[1]) && !topOf(m[0]).hidden;
+  const okm = m => m && G.shelves[m[0]].length && canTake(m[1], m[0]) && !topOf(m[0]).hidden;
   if (!G.plan || !G.plan.length || !okm(G.plan[0])) G.plan = dfs(st, 0);
   const r = G.plan;
-  return r && r.length ? { id: topOf(r[0][0]).id, to: r[0][1] } : null;
+  return r && r.length && okm(r[0]) ? { id: topOf(r[0][0]).id, to: r[0][1] } : null;
 }
 function bestMove() {
   const sv = solve(); if (sv) return sv;
@@ -885,14 +989,15 @@ function bestMove() {
     if (!p || p.hidden) continue;
     for (let b = 0; b < G.shelves.length; b++) {
       const B = G.shelves[b];
-      if (b === a || B.length >= 3 || G.clearing.has(b)) continue;
+      if (!canTake(b, a)) continue;
       let score;
       if (!B.length) score = pure(A) ? -50 : 20;
-      else if (pure(B) && B[0].k === p.k) score = B.length === 2 ? 100 : 60;
+      else if (pure(B) && B[0].k === p.k) score = 40 + B.length * 12;
       else if (B[B.length - 1].k === p.k) score = 10;
       else score = 1;
       if (pure(A) && A.length > 1 && !(pure(B) && B.length && B[0].k === p.k)) score -= 40;
       if (A.length >= 2 && A[A.length - 2].hidden) score += 8;
+      if (G.undo.length && G.undo[G.undo.length - 1].id === p.id && G.undo[G.undo.length - 1].from === b) score -= 60;
       if (score > sc) { sc = score; best = { id: p.id, to: b }; }
     }
   }
@@ -942,7 +1047,7 @@ function lose() {
 function startTimerResume() { const end = G.end; startTimer(); G.end = end; }
 function win() {
   const L = G.L, par = G.sp.pals;
-  const stars = G.moves <= par * 1.3 ? 3 : G.moves <= par * 1.9 ? 2 : 1;
+  const stars = G.moves <= par * 1.6 ? 3 : G.moves <= par * 2.4 ? 2 : 1;
   let coins = stars * 10 * (isSulit(L) ? 2 : 1) * (G.mode === 'tantangan' ? 2 : 1);
   S.coins += coins;
   S.stars[L] = Math.max(S.stars[L] || 0, stars);
