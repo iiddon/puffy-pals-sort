@@ -19,7 +19,7 @@
 <style>
 :root{--ink:#2B3A55;--sub:#46597A;--mute:#5A6B88;--coral:#F06A5A;--coral-d:#C8473A;--card:#fff;--edge:#B5D6EA;--gold:#FFC93C;--p:72px}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:#CDE7F6;color:var(--ink);font:16px/1.4 'Fredoka',system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+html,body{margin:0;height:100%;overflow:hidden;background:#CDE7F6;color:var(--ink);font:15px/1.4 'Fredoka',system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 svg{display:block}
@@ -33,16 +33,16 @@ svg{display:block}
 .wrap{width:100%;max-width:880px;margin:0 auto;padding:20px clamp(16px,4vw,40px) 28px;display:flex;flex-direction:column;gap:20px}
 .row{display:flex;align-items:center;gap:12px}
 .between{justify-content:space-between}
-.chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:7px 16px 7px 10px;font-weight:600;font-size:20px;white-space:nowrap}
-.icon-btn{width:52px;height:52px;border:0;border-radius:18px;background:var(--card);display:grid;place-items:center;box-shadow:0 4px 0 var(--edge);transition:transform .15s}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:6px 14px 6px 8px;font-weight:600;font-size:16px;white-space:nowrap}
+.icon-btn{width:46px;height:46px;flex-shrink:0;border:0;border-radius:16px;background:var(--card);display:grid;place-items:center;box-shadow:0 4px 0 var(--edge);transition:transform .15s}
 .icon-btn:active,.press:active{transform:translateY(3px) scale(.97)}
-.btn{border:0;border-radius:24px;background:var(--coral);color:#fff;font-weight:700;font-size:26px;padding:16px 28px;box-shadow:0 7px 0 var(--coral-d);transition:transform .15s,box-shadow .15s;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px}
+.btn{border:0;border-radius:20px;background:var(--coral);color:#fff;font-weight:700;font-size:20px;padding:12px 22px;box-shadow:0 7px 0 var(--coral-d);transition:transform .15s,box-shadow .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px}
 .btn:active{transform:translateY(4px);box-shadow:0 3px 0 var(--coral-d)}
 .btn:disabled{background:#B7C3D3;box-shadow:0 7px 0 #98A6B9;cursor:default}
 .btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 6px 0 var(--edge)}
 .card{background:var(--card);border-radius:30px;box-shadow:0 7px 0 var(--edge)}
 .glass{background:rgba(255,255,255,.42);border-radius:32px}
-.badge-sulit{background:#D9362B;color:#fff;border-radius:999px;padding:3px 12px;font-size:16px;font-weight:700;letter-spacing:.5px}
+.badge-sulit{background:#D9362B;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;letter-spacing:.5px}
 .pal-ico{width:var(--s,64px);height:var(--s,64px)}
 .pal-ico svg{width:100%;height:100%;animation:puff 2.4s ease-in-out infinite;animation-delay:var(--d,0s);transform-origin:50% 92%}
 @keyframes puff{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.95)}}
@@ -55,24 +55,31 @@ svg{display:block}
 
 <!-- HOME -->
 <style>
-#home .logo{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
-#home h1{margin:0;font-size:clamp(52px,10vw,88px);line-height:1;letter-spacing:-1px}
-.sort-pill{background:var(--coral);color:#fff;font-size:clamp(26px,4.6vw,40px);font-weight:700;padding:2px 36px;border-radius:999px;letter-spacing:8px;box-shadow:0 6px 0 var(--coral-d)}
-#home .tag{margin:10px 0 0;font-size:20px;color:var(--sub)}
-.hero{padding:24px 20px 28px;display:flex;flex-direction:column;align-items:center}
-.hero-pals{display:flex;justify-content:center;align-items:flex-end;gap:2px;flex-wrap:nowrap}
-.plank{width:100%;height:20px;border-radius:11px;background:linear-gradient(#F6C9A2,#E39F6E);box-shadow:0 6px 0 #C9845A}
-.lvl{padding:24px 28px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.lvl .info{flex:1 1 260px;display:flex;flex-direction:column;gap:8px}
-.lvl .t{font-size:44px;font-weight:700;line-height:1}
-.bar{height:14px;background:#FDE3E8;border-radius:999px;overflow:hidden}
+#home .wrap{height:100%;max-width:760px;justify-content:space-between;padding:clamp(10px,2vh,24px) clamp(14px,4vw,32px) clamp(12px,2.4vh,28px);gap:clamp(8px,1.8vh,18px)}
+#home .logo{text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(4px,.8vh,8px)}
+#home h1{margin:0;font-size:clamp(32px,min(10vw,6.5vh),64px);line-height:1;letter-spacing:-1px}
+.sort-pill{background:var(--coral);color:#fff;font-size:clamp(16px,min(5vw,3vh),28px);font-weight:700;padding:0 26px;border-radius:999px;letter-spacing:6px;box-shadow:0 4px 0 var(--coral-d)}
+#home .tag{margin:4px 0 0;font-size:clamp(13px,1.8vh,16px);color:var(--sub)}
+.hero{flex:1 1 auto;min-height:0;max-height:36vh;padding:clamp(8px,1.6vh,18px) 14px clamp(12px,2.2vh,22px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero-pals{width:100%;display:flex;justify-content:center;align-items:flex-end;gap:2px;flex-wrap:nowrap}
+.hero-pals .pal-ico{flex:0 1 min(24vw,17vh,130px);width:auto!important;height:auto!important;aspect-ratio:1}
+.plank{width:100%;height:clamp(12px,1.6vh,18px);border-radius:11px;background:linear-gradient(#F6C9A2,#E39F6E);box-shadow:0 5px 0 #C9845A}
+.lvl{padding:clamp(12px,2vh,22px) clamp(14px,3vw,24px);display:flex;align-items:center;gap:14px}
+.lvl .info{flex:1;display:flex;flex-direction:column;gap:4px}
+.lvl .lb{font-size:13px;color:var(--mute);font-weight:500}
+.lvl .t{font-size:clamp(24px,3.6vh,36px);font-weight:700;line-height:1}
+.lvl .hs{font-size:14px;color:var(--sub)}
+.lvl .dn{font-size:12.5px;color:var(--mute)}
+#hPlay{flex-shrink:0;font-size:clamp(17px,2.4vh,22px);padding:clamp(10px,1.6vh,16px) clamp(16px,3vw,26px)}
+.bar{height:10px;background:#FDE3E8;border-radius:999px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--coral);border-radius:999px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.tile{border:0;padding:20px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.tile .ic{width:60px;height:60px;border-radius:50%;display:grid;place-items:center}
-.tile .tx{display:flex;flex-direction:column;gap:2px}
-.tile b{font-size:20px}.tile span{font-size:16px;color:var(--mute)}
-@media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{flex-direction:row;text-align:left;padding:14px 18px}.tile div.tx{display:flex;flex-direction:column}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,14px)}
+.tile{border:0;padding:clamp(8px,1.4vh,16px) 6px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.tile .ic{width:clamp(36px,5vh,52px);height:clamp(36px,5vh,52px);border-radius:50%;display:grid;place-items:center}
+.tile .ic svg{width:60%;height:60%}
+.tile .tx{display:flex;flex-direction:column;gap:1px}
+.tile b{font-size:clamp(13px,1.8vh,16px)}.tile span{font-size:12px;color:var(--mute);line-height:1.25}
+@media(max-height:640px){#home .tag,.tile span,.lvl .dn{display:none}}
 </style>
 <section class="screen scroll" id="home">
 <div class="wrap">
@@ -97,22 +104,26 @@ svg{display:block}
 
 <!-- PICK -->
 <style>
-.top{display:flex;align-items:center;gap:14px}
-.top h2{margin:0;font-size:32px;line-height:1.1}
-.top .sub{font-size:17px;color:var(--sub)}
-.focus{padding:18px 24px;display:flex;align-items:center;gap:22px}
-.focus .ring{width:150px;height:150px;border-radius:50%;background:#E8F4FB;display:grid;place-items:center;flex-shrink:0}
-.focus h3{margin:0;font-size:32px}
-.focus p{margin:4px 0;font-size:18px;color:var(--sub)}
-.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.cc{position:relative;border:4px solid transparent;padding:10px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:17px;font-weight:600}
+.top{display:flex;align-items:center;gap:12px}
+.top h2{margin:0;font-size:24px;line-height:1.1}
+.top .sub{font-size:13.5px;color:var(--sub)}
+#pick .wrap,#mode .wrap{height:100%;max-width:760px;padding:clamp(10px,2vh,22px) clamp(14px,4vw,32px) clamp(12px,2.2vh,24px);gap:clamp(8px,1.5vh,16px)}
+.focus{--rs:min(22vw,12vh,120px);padding:12px 18px;display:flex;align-items:center;gap:16px}
+.focus .ring{width:var(--rs);height:var(--rs);border-radius:50%;background:#E8F4FB;display:grid;place-items:center;flex-shrink:0}
+.focus .ring .pal-ico{--s:calc(var(--rs)*.86)!important}
+.focus h3{margin:0;font-size:22px}
+.focus p{margin:2px 0 4px;font-size:14px;color:var(--sub)}
+.focus b{font-size:13.5px}
+.cgrid{--cs:min(15vw,8vh,80px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.2vh,12px);flex:1 1 auto;min-height:0;align-content:center}
+.cgrid .pal-ico{--s:var(--cs)!important}
+.cc{position:relative;border:3px solid transparent;padding:6px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:13px;font-weight:600;border-radius:22px}
 .cc.on{border-color:var(--coral);background:#FFF1EE}
-.cc .ok{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:var(--coral);display:none;place-items:center}
+.cc .ok{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;background:var(--coral);display:none;place-items:center}
+.cc .ok svg{width:14px;height:14px}
 .cc.on .ok{display:grid}
 .cc.lock{opacity:.75}
 .cc.lock .pal-ico{filter:grayscale(1) brightness(.75);opacity:.5}
-.cc .lk{font-size:13px;color:var(--mute);font-weight:500}
-@media(max-width:560px){.cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.focus .ring{width:110px;height:110px}}
+.cc .lk{font-size:11px;color:var(--mute);font-weight:500}
 </style>
 <section class="screen scroll" id="pick">
 <div class="wrap">
@@ -129,18 +140,22 @@ svg{display:block}
 
 <!-- MODE -->
 <style>
-.modes{display:flex;flex-direction:column;gap:14px}
-.mc{border:4px solid transparent;padding:14px 18px;display:flex;align-items:center;gap:16px;text-align:left}
-.mc .mi{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;flex-shrink:0}
-.mc b{font-size:24px}.mc p{margin:2px 0 6px;font-size:16px;color:var(--sub)}
-.mc .radio{width:34px;height:34px;border-radius:50%;border:3px solid #B7C3D3;flex-shrink:0;display:grid;place-items:center}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pills span{background:#EEF4F9;border-radius:999px;padding:4px 12px;font-size:15px;font-weight:600}
-.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.tiers i{display:block;height:14px;position:relative}
+.modes{display:flex;flex-direction:column;gap:clamp(6px,1.2vh,12px)}
+.mc{border:3px solid transparent;padding:clamp(8px,1.2vh,12px) 14px;display:flex;align-items:center;gap:12px;text-align:left;border-radius:22px}
+.mc .mi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
+.mc b{font-size:18px}.mc p{margin:0 0 4px;font-size:13.5px;color:var(--sub)}
+.mc .radio{width:28px;height:28px;border-radius:50%;border:3px solid #B7C3D3;flex-shrink:0;display:grid;place-items:center}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{background:#EEF4F9;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.tiers i{display:block;height:10px;position:relative}
 .tiers i:first-child{border-radius:999px 0 0 999px}.tiers i:last-child{border-radius:0 999px 999px 0}
-.tiers i b{position:absolute;top:-7px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:5px solid var(--ink)}
-.tiers div{font-size:14px;line-height:1.3}.tiers div span{color:var(--mute)}
+.tiers i b{position:absolute;top:-6px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#fff;border:4px solid var(--ink)}
+.tiers div{font-size:12px;line-height:1.3}.tiers div span{color:var(--mute)}
+.mlabel{font-size:16px;font-weight:700}
+#mStart{margin-top:auto}
+@media(max-height:720px){.mc p,#mode .note{display:none}}
+@media(max-height:700px){#mKinds{display:none}}
 </style>
 <section class="screen scroll" id="mode">
 <div class="wrap">
@@ -148,14 +163,14 @@ svg{display:block}
     <button class="icon-btn" data-go="home" aria-label="Kembali ke beranda"></button>
     <div style="flex:1"><div class="row" style="gap:10px"><h2 id="mTitle"></h2><span class="badge-sulit" id="mSulit">SULIT</span></div><div class="sub" id="mSub"></div></div>
   </div>
-  <div class="card" style="padding:16px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div class="row" style="gap:0;flex-wrap:wrap" id="mKinds"></div><div class="pills" id="mInfo"></div></div>
-  <b style="font-size:22px">Pilih mode main</b>
+  <div class="card" style="padding:10px 16px;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;border-radius:22px"><div class="row" style="gap:0;flex-wrap:wrap" id="mKinds"></div><div class="pills" id="mInfo"></div></div>
+  <div class="mlabel">Pilih mode main</div>
   <div class="modes" id="mModes"></div>
-  <div class="card" style="padding:18px 22px;display:flex;flex-direction:column;gap:12px">
-    <div class="row between"><b style="font-size:19px">Tingkat kesulitan</b><span style="font-size:15px;color:var(--mute)">Total 120 level · 12 rumah</span></div>
+  <div class="card" style="padding:12px 16px;display:flex;flex-direction:column;gap:8px;border-radius:22px">
+    <div class="row between"><b style="font-size:15px">Tingkat kesulitan</b><span style="font-size:12.5px;color:var(--mute)">Total 120 level · 12 rumah</span></div>
     <div class="tiers" id="mBar"></div>
     <div class="tiers" id="mTiers"></div>
-    <div style="font-size:15px;color:var(--sub);background:#FFF0EE;border-radius:14px;padding:8px 12px">Setiap kelipatan 5 ada <b style="color:#B32A20">Level Sulit</b>: kotak ? lebih banyak, waktu lebih ketat, koin x2.</div>
+    <div class="note" style="font-size:12.5px;color:var(--sub);background:#FFF0EE;border-radius:12px;padding:6px 10px">Setiap kelipatan 5 ada <b style="color:#B32A20">Level Sulit</b>: kotak ? lebih banyak, waktu lebih ketat, koin x2.</div>
   </div>
   <button class="btn" id="mStart"></button>
 </div>
@@ -168,9 +183,9 @@ svg{display:block}
 .gside{display:contents}
 .gtop{order:1;display:flex;align-items:center;gap:12px}
 .gtop .mid{flex:1;text-align:center}
-.gtop .mid b{display:block;font-size:30px;line-height:1.1}
-.gtop .mid span{font-size:15px;color:var(--sub)}
-.timer{font-variant-numeric:tabular-nums;padding:8px 16px}
+.gtop .mid b{display:block;font-size:22px;line-height:1.1}
+.gtop .mid span{font-size:13px;color:var(--sub)}
+.timer{font-variant-numeric:tabular-nums;padding:6px 14px}
 .timer.low{background:#FFE1DD;color:#B32A20;animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.06)}}
 .houses{order:2;display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
@@ -191,6 +206,9 @@ svg{display:block}
 .slots{position:relative;z-index:1;display:flex;gap:calc(var(--p)*.04);pointer-events:none}
 .slot{width:calc(var(--p)*1.02);height:calc(var(--p)*1.06);display:flex;align-items:flex-end;justify-content:center}
 .shelf .plank{position:relative;z-index:1;height:calc(var(--p)*.2);pointer-events:none}
+.shelf .plank::before{content:'';position:absolute;bottom:0;width:calc(var(--p)*.16);height:calc(var(--p)*.95);border-radius:8px 8px 4px 4px;background:linear-gradient(90deg,#E39F6E,#F6C9A2,#E39F6E);box-shadow:0 4px 0 #C9845A}
+.shelf.L .plank::before{left:calc(var(--p)*-.1)}.shelf.R .plank::before{right:calc(var(--p)*-.1)}
+.pal.deep{cursor:default}
 .pal{pointer-events:auto;width:var(--p);height:var(--p);border:0;padding:0;background:none;position:relative;transition:transform .18s}
 .pal svg{width:100%;height:100%;animation:puff 2.4s ease-in-out infinite;animation-delay:var(--d,0s);transform-origin:50% 92%}
 .pal.sel{transform:translateY(-22%);z-index:3}
@@ -205,8 +223,8 @@ svg{display:block}
 .pal.shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .boost{order:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.bb{position:relative;border:0;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:17px;font-weight:600}
-.bb .n{position:absolute;top:-8px;right:-4px;min-width:30px;height:30px;padding:0 6px;border-radius:999px;background:var(--coral);color:#fff;font-size:15px;display:grid;place-items:center;border:3px solid #DDEEF8}
+.bb{position:relative;border:0;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;font-weight:600;border-radius:20px}
+.bb .n{position:absolute;top:-8px;right:-4px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--coral);color:#fff;font-size:12px;display:grid;place-items:center;border:3px solid #DDEEF8}
 .bb .n.free{background:#2E8A4A}
 .bb:disabled{opacity:.45}
 .flyer{position:fixed;z-index:50;pointer-events:none}
@@ -214,14 +232,14 @@ svg{display:block}
   #game{grid-template-columns:300px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:20px}
   .gside{display:flex;flex-direction:column;gap:16px;min-height:0}
   .gtop .mid{text-align:left}
-  .gtop .mid b{font-size:26px}
-  .gtop .mid span{display:block;font-size:14px}
+  .gtop .mid b{font-size:22px}
+  .gtop .mid span{display:block;font-size:13px}
   .houses{background:rgba(255,255,255,.55);border-radius:26px;padding:12px 8px}
   .boost{margin-top:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
   .board{background:rgba(255,255,255,.4);border-radius:36px}
 }
 @media (orientation:portrait),(max-width:899px){.board{background:rgba(255,255,255,.4);border-radius:32px}}
-@media(max-width:560px){.house{width:52px}.house svg.h{width:52px;height:48px}.house .pal-ico{left:14px;top:23px;--s:24px}.gtop .mid b{font-size:24px}}
+@media(max-width:560px){.house{width:52px}.house svg.h{width:52px;height:48px}.house .pal-ico{left:14px;top:23px;--s:24px}.gtop .mid b{font-size:20px}}
 </style>
 <section class="screen" id="game">
   <div class="gside">
@@ -240,23 +258,23 @@ svg{display:block}
 <style>
 .modal{position:fixed;inset:0;z-index:40;background:rgba(43,58,85,.5);display:none;align-items:center;justify-content:center;padding:20px}
 .modal.on{display:flex;animation:fadeIn .2s}
-.sheet{width:min(560px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:#fff;border-radius:36px;padding:0 28px 28px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;box-shadow:0 10px 0 #3E5C80}
-.sheet .ttl{margin-top:24px;font-size:32px;font-weight:700}
-.sheet .ribbon{margin-top:-1px;background:var(--coral);color:#fff;border-radius:0 0 26px 26px;padding:14px 34px;font-size:32px;font-weight:700}
-.sheet p{margin:0;font-size:19px;color:var(--sub)}
+.sheet{width:min(500px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:#fff;border-radius:36px;padding:0 22px 22px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;box-shadow:0 10px 0 #3E5C80}
+.sheet .ttl{margin-top:22px;font-size:24px;font-weight:700}
+.sheet .ribbon{margin-top:-1px;background:var(--coral);color:#fff;border-radius:0 0 22px 22px;padding:10px 26px;font-size:22px;font-weight:700}
+.sheet p{margin:0;font-size:15.5px;color:var(--sub)}
 .sheet .acts{display:flex;flex-direction:column;gap:12px;width:100%}
-.sheet .acts .btn{width:100%;font-size:24px}
+.sheet .acts .btn{width:100%;font-size:18px}
 .stars{display:flex;align-items:flex-end;gap:8px}
 .stars svg{animation:revealPop .5s ease-out both}
 .rw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
 .rw>div{border-radius:22px;padding:14px;display:flex;align-items:center;gap:10px;text-align:left}
-.rw b{font-size:24px;display:block}.rw span{font-size:15px;color:var(--mute)}
-.help{text-align:left;font-size:18px;color:var(--sub);margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
-.toggle{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:20px;font-weight:600;border:0;background:#F2F7FB;border-radius:20px;padding:14px 18px}
+.rw b{font-size:20px;display:block}.rw span{font-size:12.5px;color:var(--mute)}
+.help{text-align:left;font-size:15px;color:var(--sub);margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.toggle{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:17px;font-weight:600;border:0;background:#F2F7FB;border-radius:20px;padding:14px 18px}
 .toggle i{width:56px;height:32px;border-radius:999px;background:#B7C3D3;position:relative;transition:background .2s}
 .toggle i::after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
 .toggle[aria-pressed=true] i{background:#2E8A4A}.toggle[aria-pressed=true] i::after{transform:translateX(24px)}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translate(-50%,20px);z-index:60;background:var(--ink);color:#fff;border-radius:999px;padding:12px 22px;font-size:18px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translate(-50%,20px);z-index:60;background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;font-size:15px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
@@ -458,7 +476,7 @@ function go(id) {
   if (id === 'mode') { backdrop(themeOf(S.level)); renderMode(); }
   const sc = $(id); if (sc.classList.contains('scroll')) sc.scrollTop = 0;
 }
-document.querySelectorAll('[data-go]').forEach(b => { b.innerHTML = ico('back', 26, '#2B3A55', 2.6); b.addEventListener('click', () => go(b.dataset.go)); });
+document.querySelectorAll('[data-go]').forEach(b => { b.innerHTML = ico('back', 24, '#2B3A55', 2.6); b.addEventListener('click', () => go(b.dataset.go)); });
 
 /* ---------- modal ---------- */
 let modalOpen = false;
@@ -471,24 +489,24 @@ function closeModal() { $('modal').classList.remove('on'); modalOpen = false; pa
 
 /* ---------- HOME ---------- */
 function renderHome() {
-  $('hCoins').innerHTML = coinSvg(30) + S.coins.toLocaleString('id-ID');
+  $('hCoins').innerHTML = coinSvg(24) + S.coins.toLocaleString('id-ID');
   const tm = team();
-  $('heroPals').innerHTML = tm.map((k, i) => palIco(k, [92, 108, 100, 100, 104, 92][i] || 96, i * .37)).join('');
+  $('heroPals').innerHTML = tm.map((k, i) => palIco(k, 96, i * .37)).join('');
   const done = Math.min(S.level - 1, MAXL), L = Math.min(S.level, MAXL), h = houseOf(L);
   if (S.level > MAXL) {
-    $('lvlCard').innerHTML = `<div class="info"><div style="font-size:20px;color:var(--mute);font-weight:500">Selamat!</div><div class="t">Tamat!</div><div style="font-size:19px;color:var(--sub)">Semua 120 level dan 12 rumah sudah selesai.</div><div class="bar"><i style="width:100%"></i></div></div><button class="btn" id="hPlay">${ico('grid', 28, '#fff')} Koleksi</button>`;
+    $('lvlCard').innerHTML = `<div class="info"><div class="lb">Selamat!</div><div class="t">Tamat!</div><div class="hs">Semua 120 level dan 12 rumah sudah selesai.</div><div class="bar"><i style="width:100%"></i></div></div><button class="btn" id="hPlay">${ico('grid', 22, '#fff')} Koleksi</button>`;
     $('hPlay').onclick = () => go('pick');
   } else {
-    $('lvlCard').innerHTML = `<div class="info"><div style="font-size:20px;color:var(--mute);font-weight:500">Level berikutnya</div><div class="row" style="gap:12px"><div class="t">Level ${L}</div>${isSulit(L) ? '<span class="badge-sulit">SULIT</span>' : ''}</div><div style="font-size:19px;color:var(--sub)">${houseName(h)} · rumah ${h} dari 12</div><div class="bar"><i style="width:${(done / MAXL * 100).toFixed(1)}%"></i></div><div style="font-size:16px;color:var(--mute)">${done} dari 120 level selesai</div></div><button class="btn" id="hPlay" style="font-size:32px;padding:20px 36px">${ico('play', 30, '#fff')} MAIN</button>`;
+    $('lvlCard').innerHTML = `<div class="info"><div class="lb">Level berikutnya</div><div class="row" style="gap:10px"><div class="t">Level ${L}</div>${isSulit(L) ? '<span class="badge-sulit">SULIT</span>' : ''}</div><div class="hs">${houseName(h)} · rumah ${h} dari 12</div><div class="bar"><i style="width:${(done / MAXL * 100).toFixed(1)}%"></i></div><div class="dn">${done} dari 120 level selesai</div></div><button class="btn" id="hPlay">${ico('play', 22, '#fff')} MAIN</button>`;
     $('hPlay').onclick = () => { SND.pick(); go('mode'); };
   }
   const claimed = S.daily.last === today();
   const nextStreak = S.daily.last === yesterday() ? S.daily.streak + 1 : 1;
-  $('tDaily').innerHTML = `<div class="ic" style="background:#FFE9A8">${ico('gift', 32, '#B57B0A')}</div><div class="tx"><b>Hadiah Harian</b><span>${claimed ? 'Sudah diambil hari ini' : 'Hari ke-' + nextStreak + ' · +' + (20 + 10 * Math.min(nextStreak, 7)) + ' koin'}</span></div>`;
-  $('tChars').innerHTML = `<div class="ic" style="background:#FFD6E2">${ico('grid', 32, '#C2557A')}</div><div class="tx"><b>Karakter</b><span>${unlocked(S.level).length} dari 12 terbuka</span></div>`;
-  $('tHelp').innerHTML = `<div class="ic" style="background:#D3F0C2">${ico('help', 32, '#4E8A33')}</div><div class="tx"><b>Cara Main</b><span>Aturan dan booster</span></div>`;
+  $('tDaily').innerHTML = `<div class="ic" style="background:#FFE9A8">${ico('gift', 26, '#B57B0A')}</div><div class="tx"><b>Hadiah Harian</b><span>${claimed ? 'Sudah diambil hari ini' : 'Hari ke-' + nextStreak + ' · +' + (20 + 10 * Math.min(nextStreak, 7)) + ' koin'}</span></div>`;
+  $('tChars').innerHTML = `<div class="ic" style="background:#FFD6E2">${ico('grid', 26, '#C2557A')}</div><div class="tx"><b>Karakter</b><span>${unlocked(S.level).length} dari 12 terbuka</span></div>`;
+  $('tHelp').innerHTML = `<div class="ic" style="background:#D3F0C2">${ico('help', 26, '#4E8A33')}</div><div class="tx"><b>Cara Main</b><span>Aturan dan booster</span></div>`;
 }
-$('btnSettings').innerHTML = ico('gear', 28, '#2B3A55');
+$('btnSettings').innerHTML = ico('gear', 24, '#2B3A55');
 $('tChars').onclick = () => go('pick');
 $('tHelp').onclick = showHelp;
 $('tDaily').onclick = () => {
@@ -500,9 +518,10 @@ $('tDaily').onclick = () => {
 function showHelp() {
   modal(`<div class="ttl">Cara Main</div><ol class="help">
 <li>Ketuk boneka untuk memilihnya. Boneka yang dipilih terangkat dan bersinar.</li>
+<li>Hanya boneka di <b>ujung rak</b> yang bisa dipindah: rak kiri dari ujung kanan, rak kanan dari ujung kiri.</li>
 <li>Ketuk rak lain yang masih punya tempat kosong untuk memindahkannya.</li>
 <li>Kumpulkan 3 boneka yang sama di satu rak, lalu mereka pulang ke rumahnya.</li>
-<li>Kotak <b>?</b> terbuka saat boneka lain dipindahkan dari rak yang sama.</li>
+<li>Kotak <b>?</b> terbuka saat boneka di depannya dipindahkan.</li>
 <li>Pulangkan semua boneka untuk menyelesaikan level. Makin sedikit langkah, makin banyak bintang.</li>
 <li>Booster: <b>Undo</b> membatalkan langkah, <b>Acak</b> mengacak boneka, <b>Petunjuk</b> menunjukkan langkah bagus, <b>Magnet</b> memulangkan satu set.</li>
 <li>Setiap 10 level kamu menyelesaikan satu rumah dan bisa membuka karakter baru.</li>
@@ -529,13 +548,13 @@ function renderPick(keep) {
   $('pickCount').textContent = pickTeam.length + '/' + need;
   $('pickCount').style.color = pickTeam.length === need ? '#2E8A4A' : '#C23A2E';
   const f = pickFocus, fl = !un.includes(f), on = pickTeam.includes(f);
-  $('pickFocus').innerHTML = `<div class="ring">${palIco(f, 128)}</div><div><h3>${CH[f][0]}</h3><p>${CH[f][1]}</p><b style="font-size:16px;color:${fl ? '#C23A2E' : on ? '#2E8A4A' : '#5A6B88'}">${fl ? 'Terkunci · terbuka di Level ' + unlockAt(f) : on ? 'Masuk tim' : pickTeam.length >= need ? 'Tim penuh, lepas satu dulu' : 'Ketuk untuk menambahkan'}</b></div>`;
+  $('pickFocus').innerHTML = `<div class="ring">${palIco(f, 100)}</div><div><h3>${CH[f][0]}</h3><p>${CH[f][1]}</p><b style="color:${fl ? '#C23A2E' : on ? '#2E8A4A' : '#5A6B88'}">${fl ? 'Terkunci · terbuka di Level ' + unlockAt(f) : on ? 'Masuk tim' : pickTeam.length >= need ? 'Tim penuh, lepas satu dulu' : 'Ketuk untuk menambahkan'}</b></div>`;
   $('pickGrid').innerHTML = ALL.map((k, i) => {
     const lk = !un.includes(k), o = pickTeam.includes(k);
-    return `<button class="card cc press${o ? ' on' : ''}${lk ? ' lock' : ''}" data-k="${k}" aria-pressed="${o}" aria-label="${CH[k][0]}${lk ? ' terkunci' : ''}">${palIco(k, 92, i * .29)}<span>${CH[k][0]}</span>${lk ? `<span class="lk row" style="gap:4px">${ico('lock', 14, '#5A6B88')} Level ${unlockAt(k)}</span>` : ''}<span class="ok">${ico('check', 18, '#fff', 3.2)}</span></button>`;
+    return `<button class="card cc press${o ? ' on' : ''}${lk ? ' lock' : ''}" data-k="${k}" aria-pressed="${o}" aria-label="${CH[k][0]}${lk ? ' terkunci' : ''}">${palIco(k, 72, i * .29)}<span>${CH[k][0]}</span>${lk ? `<span class="lk row" style="gap:3px">${ico('lock', 11, '#5A6B88')} Level ${unlockAt(k)}</span>` : ''}<span class="ok">${ico('check', 14, '#fff', 3.2)}</span></button>`;
   }).join('');
   const ready = pickTeam.length === need;
-  $('pickSave').disabled = !ready;
+  $('pickSave').disabled = !ready; $('pickSave').style.marginTop = 'auto';
   $('pickSave').textContent = ready ? 'Simpan Tim' : 'Pilih ' + (need - pickTeam.length) + ' lagi';
 }
 $('pickGrid').addEventListener('click', e => {
@@ -557,7 +576,7 @@ function renderMode() {
   $('mTitle').textContent = 'Level ' + L;
   $('mSulit').style.display = isSulit(L) ? '' : 'none';
   $('mSub').textContent = houseName(houseOf(L)) + ' · level ' + (((L - 1) % 10) + 1) + ' dari 10 · ' + tr.name;
-  $('mKinds').innerHTML = sp.kinds.map((k, i) => palIco(k, 46, i * .3)).join('');
+  $('mKinds').innerHTML = sp.kinds.map((k, i) => palIco(k, 34, i * .3)).join('');
   $('mInfo').innerHTML = `<span>${sp.kinds.length} jenis boneka</span><span>${sp.shelves} rak</span><span>${sp.box} kotak ?</span>`;
   drawModes();
   const cols = ['#7CC98A', '#F5B84A', '#E8665A', '#8E5BC8'];
@@ -567,35 +586,47 @@ function renderMode() {
 function drawModes() {
   $('mModes').innerHTML = Object.entries(MODES).map(([id, m]) => {
     const on = id === modeSel;
-    return `<button class="card mc press" data-m="${id}" aria-pressed="${on}" style="border-color:${on ? m.color : 'transparent'}"><div class="mi" style="background:${m.tint}">${ico(m.icon, 34, m.color)}</div><div style="flex:1"><b>${m.name}</b><p>${m.desc}</p><div class="pills">${m.pills.map(p => `<span>${p}</span>`).join('')}</div></div><span class="radio" style="${on ? `background:${m.color};border-color:${m.color}` : ''}">${on ? ico('check', 20, '#fff', 3.4) : ''}</span></button>`;
+    return `<button class="card mc press" data-m="${id}" aria-pressed="${on}" style="border-color:${on ? m.color : 'transparent'}"><div class="mi" style="background:${m.tint}">${ico(m.icon, 26, m.color)}</div><div style="flex:1"><b>${m.name}</b><p>${m.desc}</p><div class="pills">${m.pills.map(p => `<span>${p}</span>`).join('')}</div></div><span class="radio" style="${on ? `background:${m.color};border-color:${m.color}` : ''}">${on ? ico('check', 16, '#fff', 3.4) : ''}</span></button>`;
   }).join('');
-  $('mStart').innerHTML = ico('play', 26, '#fff') + ' Mulai · Mode ' + MODES[modeSel].name;
+  $('mStart').innerHTML = ico('play', 20, '#fff') + ' Mulai · Mode ' + MODES[modeSel].name;
 }
 $('mModes').addEventListener('click', e => { const b = e.target.closest('.mc'); if (!b) return; modeSel = b.dataset.m; SND.pick(); drawModes(); });
 $('mStart').onclick = () => { S.mode = modeSel; save(); startLevel(Math.min(S.level, MAXL)); };
 
 /* ---------- GAME ---------- */
+/* Each shelf is a stack: index 0 sits against the outer bookend, the last item is the end nearest the middle.
+   Left-column shelves open to the right, right-column shelves open to the left. Only the end pal can move. */
 let G = null, timerI = null;
+const side = s => s % 2;
+function genStacks(sp, r) {
+  for (let tries = 0; tries < 400; tries++) {
+    const st = shuffle(sp.kinds.map(k => [k, k, k]).concat([[], []]), r);
+    let last = null;
+    for (let n = 0; n < sp.pals * 8; n++) {
+      const from = st.map((x, i) => i).filter(i => st[i].length);
+      const a = from[Math.floor(r() * from.length)];
+      const to = st.map((x, i) => i).filter(i => i !== a && st[i].length < 3 && !(last && last[0] === i && last[1] === a));
+      if (!to.length) continue;
+      const b = to[Math.floor(r() * to.length)];
+      st[b].push(st[a].pop()); last = [a, b];
+    }
+    if (st.every(x => !(x.length === 3 && x[0] === x[1] && x[1] === x[2]))) return st;
+  }
+  return null;
+}
 function startLevel(L) {
   const sp = levelSpec(L), r = sp.r;
-  let slots, ok = false, tries = 0;
-  while (!ok && tries++ < 300) {
-    const pals = shuffle(sp.kinds.flatMap(k => [k, k, k]), r);
-    const pos = shuffle([...Array(sp.shelves * 3).keys()], r).slice(0, pals.length);
-    slots = Array.from({ length: sp.shelves }, () => [null, null, null]);
-    pos.forEach((p, i) => { slots[Math.floor(p / 3)][p % 3] = pals[i]; });
-    ok = slots.every(s => !(s[0] && s[0] === s[1] && s[1] === s[2]));
-  }
+  const stacks = genStacks(sp, r);
   let id = 0;
-  G = { L, sp, mode: S.mode, shelves: slots.map(s => s.map(k => k ? { id: id++, k, hidden: false } : null)), sel: null, moves: 0, undo: [], usedBoost: 0, done: {}, busy: 0, left: sp.pals, time: timeFor(sp, S.mode), paused: false };
-  const cand = shuffle(G.shelves.map((s, i) => i).filter(i => G.shelves[i].filter(Boolean).length >= 2), r).slice(0, sp.box);
-  cand.forEach(i => { const ps = G.shelves[i].filter(Boolean); ps[Math.floor(r() * ps.length)].hidden = true; });
+  G = { L, sp, mode: S.mode, shelves: stacks.map(s => s.map(k => ({ id: id++, k, hidden: false }))), sel: null, moves: 0, undo: [], usedBoost: 0, done: {}, busy: 0, left: sp.pals, time: timeFor(sp, S.mode), paused: false };
+  const cand = shuffle(G.shelves.map((s, i) => i).filter(i => G.shelves[i].length >= 2), r).slice(0, sp.box);
+  cand.forEach(i => { G.shelves[i][0].hidden = true; });
   sp.kinds.forEach(k => G.done[k] = false);
   backdrop(themeOf(L));
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 'game'));
   cur = 'game';
-  $('gBack').innerHTML = ico('back', 26, '#2B3A55', 2.6);
-  $('gTitle').innerHTML = 'Level ' + L + (isSulit(L) ? ' <span class="badge-sulit" style="font-size:13px;vertical-align:middle">SULIT</span>' : '');
+  $('gBack').innerHTML = ico('back', 24, '#2B3A55', 2.6);
+  $('gTitle').innerHTML = 'Level ' + L + (isSulit(L) ? ' <span class="badge-sulit" style="vertical-align:middle">SULIT</span>' : '');
   renderHouses(); renderBoard(); renderBoost(); updSub();
   startTimer();
 }
@@ -606,35 +637,36 @@ function renderHouses() {
 function palEl(p) {
   return `<button class="pal${p.hidden ? ' hidden' : ''}" data-id="${p.id}" style="--d:${(p.id * .37 % 2.4).toFixed(2)}s" aria-label="${p.hidden ? 'Kotak misteri' : CH[p.k][0]}">${palSvg(p.k)}<span class="box" aria-hidden="true">?</span></button>`;
 }
+const slotEl = (s, j) => shelfEl(s).querySelectorAll('.slot')[side(s) ? 2 - j : j];
 function renderBoard() {
-  $('board').innerHTML = G.shelves.map((s, i) => `<div class="shelf" data-s="${i}"><button class="hit" aria-label="Rak ${i + 1}"></button><div class="slots">${s.map(p => `<div class="slot">${p ? palEl(p) : ''}</div>`).join('')}</div><div class="plank"></div></div>`).join('');
-  fit();
+  $('board').innerHTML = G.shelves.map((st, i) => {
+    const cells = [0, 1, 2].map(d => { const p = st[side(i) ? 2 - d : d]; return `<div class="slot">${p ? palEl(p) : ''}</div>`; }).join('');
+    return `<div class="shelf ${side(i) ? 'R' : 'L'}" data-s="${i}"><button class="hit" aria-label="Rak ${i + 1}"></button><div class="slots">${cells}</div><div class="plank"></div></div>`;
+  }).join('');
+  markDeep(); fit();
+}
+function markDeep() {
+  G.shelves.forEach(st => st.forEach((p, j) => { const e = elOf(p.id); if (e) e.classList.toggle('deep', j < st.length - 1); }));
 }
 function fit() {
   if (!G || cur !== 'game') return;
-  const b = $('board'), land = matchMedia('(orientation:landscape) and (min-width:900px)').matches;
-  const n = G.shelves.length, W = b.clientWidth, H = b.clientHeight;
-  let best = { p: 0, c: 2 };
-  for (let c = 2; c <= (land ? 4 : 3); c++) {
-    const rows = Math.ceil(n / c), cs = getComputedStyle(b);
-    const padX = parseFloat(cs.paddingLeft) * 2, padY = parseFloat(cs.paddingTop) * 2, cg = parseFloat(cs.columnGap), rg = parseFloat(cs.rowGap);
-    const pw = (W - padX - cg * (c - 1)) / c / 3.2, ph = (H - padY - rg * (rows - 1)) / rows / 1.32;
-    const p = Math.min(pw, ph, 140);
-    if (p > best.p + 2) best = { p, c };
-  }
-  b.style.gridTemplateColumns = `repeat(${best.c}, minmax(0, 1fr))`;
-  b.style.setProperty('--p', Math.max(30, Math.floor(best.p)) + 'px');
+  const b = $('board'), n = G.shelves.length, W = b.clientWidth, H = b.clientHeight, c = 2, rows = Math.ceil(n / c), cs = getComputedStyle(b);
+  const padX = parseFloat(cs.paddingLeft) * 2, padY = parseFloat(cs.paddingTop) * 2, cg = parseFloat(cs.columnGap), rg = parseFloat(cs.rowGap);
+  const pw = (W - padX - cg) / c / 3.3, ph = (H - padY - rg * (rows - 1)) / rows / 1.32;
+  b.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
+  b.style.setProperty('--p', Math.max(30, Math.floor(Math.min(pw, ph, 130))) + 'px');
 }
 new ResizeObserver(fit).observe($('board'));
 function renderBoost() {
   $('gBoost').innerHTML = Object.entries(BOOST).map(([id, b]) => {
     const free = G.mode === 'santai', n = S.boost[id], capped = G.mode === 'tantangan' && G.usedBoost >= 1;
-    return `<button class="card bb press" data-b="${id}" ${capped ? 'disabled' : ''} aria-label="${b.name}">${ico(b.icon, 32, '#2B3A55', 2)}${b.name}<span class="n${free ? ' free' : ''}">${free ? 'Gratis' : n > 0 ? n : '+'}</span></button>`;
+    return `<button class="card bb press" data-b="${id}" ${capped ? 'disabled' : ''} aria-label="${b.name}">${ico(b.icon, 26, '#2B3A55', 2)}${b.name}<span class="n${free ? ' free' : ''}">${free ? 'Gratis' : n > 0 ? n : '+'}</span></button>`;
   }).join('');
 }
-const findPal = id => { for (let s = 0; s < G.shelves.length; s++) for (let j = 0; j < 3; j++) { const p = G.shelves[s][j]; if (p && p.id === id) return { p, s, j }; } return null; };
+const findPal = id => { for (let s = 0; s < G.shelves.length; s++) { const j = G.shelves[s].findIndex(p => p.id === id); if (j >= 0) return { p: G.shelves[s][j], s, j }; } return null; };
 const elOf = id => $('board').querySelector(`.pal[data-id="${id}"]`);
 const shelfEl = s => $('board').querySelector(`.shelf[data-s="${s}"]`);
+const topOf = s => G.shelves[s][G.shelves[s].length - 1];
 function setSel(id) {
   $('board').querySelectorAll('.pal.sel').forEach(e => e.classList.remove('sel'));
   $('board').querySelectorAll('.shelf.can').forEach(e => e.classList.remove('can'));
@@ -642,9 +674,11 @@ function setSel(id) {
   if (id == null) return;
   elOf(id).classList.add('sel');
   const f = findPal(id);
-  G.shelves.forEach((sh, i) => { if (i !== f.s && sh.includes(null)) shelfEl(i).classList.add('can'); });
+  G.shelves.forEach((st, i) => { if (i !== f.s && st.length < 3) shelfEl(i).classList.add('can'); });
 }
 function clearHint() { $('board').querySelectorAll('.hint').forEach(e => e.classList.remove('hint')); }
+function shake(e) { e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake'); }
+let deepTold = false;
 
 $('board').addEventListener('click', e => {
   if (!G || G.busy || modalOpen) return;
@@ -652,19 +686,19 @@ $('board').addEventListener('click', e => {
   const pe = e.target.closest('.pal'), se = e.target.closest('.shelf');
   if (!se) return;
   const s = +se.dataset.s;
-  if (pe) {
-    const f = findPal(+pe.dataset.id);
-    if (f.p.hidden) { pe.classList.remove('shake'); void pe.offsetWidth; pe.classList.add('shake'); SND.bad(); toast('Kotak terbuka saat boneka lain di rak ini dipindahkan.'); return; }
-    if (G.sel === f.p.id) { setSel(null); return; }
-    if (G.sel != null && findPal(G.sel).s !== s && G.shelves[s].includes(null)) { move(G.sel, s); return; }
-    setSel(f.p.id); SND.pick(); return;
-  }
   if (G.sel != null) {
     const f = findPal(G.sel);
     if (f.s === s) { setSel(null); return; }
-    if (!G.shelves[s].includes(null)) { se.classList.remove('shake'); void se.offsetWidth; se.classList.add('shake'); SND.bad(); return; }
-    move(G.sel, s);
+    if (G.shelves[s].length < 3) { move(G.sel, s); return; }
   }
+  const t = topOf(s);
+  if (!t) { if (G.sel != null) setSel(null); return; }
+  if (t.hidden) { shake(elOf(t.id)); SND.bad(); return; }
+  if (pe && +pe.dataset.id !== t.id) {
+    shake(pe); SND.bad();
+    if (!deepTold) { deepTold = true; toast(side(s) ? 'Rak kanan: ambil boneka dari ujung kiri.' : 'Rak kiri: ambil boneka dari ujung kanan.'); }
+  } else SND.pick();
+  setSel(t.id);
 });
 
 async function flip(el, mutate, arc = 70) {
@@ -672,35 +706,35 @@ async function flip(el, mutate, arc = 70) {
   mutate();
   const r1 = el.getBoundingClientRect();
   const dx = r0.left - r1.left, dy = r0.top - r1.top;
-  if (reduce) return;
-  const a = el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: `translate(${dx / 2}px,${dy / 2 - arc}px)`, offset: .5 }, { transform: 'translate(0,0)' }], { duration: 420, easing: 'ease-in-out' });
+  if (reduce || (!dx && !dy)) return;
+  const a = el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: `translate(${dx / 2}px,${dy / 2 - arc}px)`, offset: .5 }, { transform: 'translate(0,0)' }], { duration: arc ? 420 : 260, easing: 'ease-in-out' });
   await a.finished.catch(() => {});
 }
 async function move(id, to, isUndo) {
-  const f = findPal(id), j = G.shelves[to].indexOf(null);
-  if (!f || j < 0) return;
+  const f = findPal(id);
+  if (!f || f.j !== G.shelves[f.s].length - 1 || G.shelves[to].length >= 3) return;
   G.busy++;
   const el = elOf(id);
   setSel(null);
-  G.shelves[f.s][f.j] = null; G.shelves[to][j] = f.p;
-  if (!isUndo) G.undo.push({ id, s: f.s, j: f.j });
+  G.shelves[f.s].pop(); G.shelves[to].push(f.p);
+  if (!isUndo) G.undo.push({ id, from: f.s, to });
+  if (G.plan && G.plan.length && G.plan[0][0] === f.s && G.plan[0][1] === to) G.plan.shift(); else G.plan = null;
   G.moves++; updSub(); SND.move();
-  await flip(el, () => shelfEl(to).querySelectorAll('.slot')[j].appendChild(el));
-  revealOn(f.s);
+  await flip(el, () => slotEl(to, G.shelves[to].length - 1).appendChild(el));
+  revealTop(f.s); markDeep();
   await checkShelf(to);
   G.busy--;
   checkWin();
 }
-function revealOn(s) {
-  G.shelves[s].forEach(p => {
-    if (p && p.hidden) { p.hidden = false; const e = elOf(p.id); e.classList.remove('hidden'); e.classList.add('reveal'); e.setAttribute('aria-label', CH[p.k][0]); SND.pop(); setTimeout(() => e.classList.remove('reveal'), 450); }
-  });
+function revealTop(s) {
+  const p = topOf(s);
+  if (p && p.hidden) { p.hidden = false; const e = elOf(p.id); e.classList.remove('hidden'); e.classList.add('reveal'); e.setAttribute('aria-label', CH[p.k][0]); SND.pop(); setTimeout(() => e.classList.remove('reveal'), 450); }
 }
 async function checkShelf(s) {
-  const sh = G.shelves[s];
-  if (!sh.every(p => p && !p.hidden && p.k === sh[0].k)) return;
-  const trio = sh.slice();
-  G.shelves[s] = [null, null, null];
+  const st = G.shelves[s];
+  if (!(st.length === 3 && st.every(p => p.k === st[0].k))) return;
+  const trio = st.slice();
+  G.shelves[s] = [];
   G.undo = [];
   await sendHome(trio);
 }
@@ -737,7 +771,7 @@ $('gBoost').addEventListener('click', e => {
   if (G.mode === 'tantangan' && G.usedBoost >= 1) return;
   if (G.mode !== 'santai' && S.boost[id] <= 0) {
     const can = S.coins >= BUY;
-    modal(`<div class="ttl">Beli ${BOOST[id].name}?</div>${ico(BOOST[id].icon, 64, '#2B3A55', 1.8)}<p>${can ? `Harga ${BUY} koin. Koinmu ${S.coins}.` : `Butuh ${BUY} koin, koinmu ${S.coins}. Selesaikan level atau ambil hadiah harian.`}</p><div class="acts">${can ? `<button class="btn" id="buy">${coinSvg(26)} Beli ${BUY}</button>` : ''}<button class="btn ghost" id="no">${can ? 'Batal' : 'Oke'}</button></div>`, s => {
+    modal(`<div class="ttl">Beli ${BOOST[id].name}?</div>${ico(BOOST[id].icon, 56, '#2B3A55', 1.8)}<p>${can ? `Harga ${BUY} koin. Koinmu ${S.coins}.` : `Butuh ${BUY} koin, koinmu ${S.coins}. Selesaikan level atau ambil hadiah harian.`}</p><div class="acts">${can ? `<button class="btn" id="buy">${coinSvg(22)} Beli ${BUY}</button>` : ''}<button class="btn ghost" id="no">${can ? 'Batal' : 'Oke'}</button></div>`, s => {
       s.querySelector('#no').onclick = closeModal;
       const bb = s.querySelector('#buy'); if (bb) bb.onclick = () => { S.coins -= BUY; S.boost[id]++; save(); closeModal(); renderBoost(); SND.clear(); };
     });
@@ -750,23 +784,19 @@ const BOOSTFN = {
   undo() {
     const u = G.undo.pop();
     if (!u) { toast('Belum ada langkah yang bisa dibatalkan.'); return false; }
-    const f = findPal(u.id);
-    if (!f || G.shelves[u.s][u.j]) { toast('Langkah itu tidak bisa dibatalkan.'); return false; }
-    G.busy++;
-    const el = elOf(u.id);
-    setSel(null);
-    G.shelves[f.s][f.j] = null; G.shelves[u.s][u.j] = f.p; G.moves++; updSub(); SND.move();
-    flip(el, () => shelfEl(u.s).querySelectorAll('.slot')[u.j].appendChild(el)).then(() => G.busy--);
+    const t = topOf(u.to);
+    if (!t || t.id !== u.id || G.shelves[u.from].length >= 3) { G.undo = []; toast('Langkah itu tidak bisa dibatalkan.'); return false; }
+    move(u.id, u.from, true);
     return true;
   },
   shuffle() {
     const vis = [];
-    G.shelves.forEach(sh => sh.forEach(p => { if (p && !p.hidden) vis.push(p); }));
+    G.shelves.forEach(st => st.forEach(p => { if (!p.hidden) vis.push(p); }));
     if (vis.length < 2) { toast('Belum ada yang bisa diacak.'); return false; }
     const ks = shuffle(vis.map(p => p.k));
     setSel(null);
     vis.forEach((p, i) => { p.k = ks[i]; const e = elOf(p.id); e.querySelector('use').setAttribute('href', '#p-' + p.k); e.setAttribute('aria-label', CH[p.k][0]); if (!reduce) e.animate([{ transform: 'rotate(0) scale(1)' }, { transform: 'rotate(180deg) scale(.6)' }, { transform: 'rotate(360deg) scale(1)' }], { duration: 450 }); });
-    G.undo = []; SND.pop();
+    G.undo = []; G.plan = null; SND.pop();
     G.busy++;
     setTimeout(async () => { for (let s = 0; s < G.shelves.length; s++) await checkShelf(s); G.busy--; checkWin(); }, 470);
     return true;
@@ -774,37 +804,81 @@ const BOOSTFN = {
   hint() {
     const h = bestMove();
     if (!h) { toast('Tidak ada langkah. Coba Acak.'); return false; }
-    setSel(h.id); const e = elOf(h.id); e.classList.add('hint'); shelfEl(h.to).classList.add('hint');
+    setSel(h.id); elOf(h.id).classList.add('hint'); shelfEl(h.to).classList.add('hint');
     setTimeout(clearHint, 2600);
     return true;
   },
   magnet() {
     const by = {};
-    G.shelves.forEach(sh => sh.forEach(p => { if (p && !p.hidden) (by[p.k] = by[p.k] || []).push(p); }));
+    G.shelves.forEach(st => st.forEach(p => { if (!p.hidden) (by[p.k] = by[p.k] || []).push(p); }));
     const k = Object.keys(by).filter(k => by[k].length >= 3).sort((a, b) => by[b].length - by[a].length)[0];
     if (!k) { toast('Belum ada 3 boneka sama yang terlihat.'); return false; }
     const trio = by[k].slice(0, 3);
-    setSel(null); G.undo = [];
+    setSel(null); G.undo = []; G.plan = null;
     const touched = new Set();
-    trio.forEach(p => { const f = findPal(p.id); G.shelves[f.s][f.j] = null; touched.add(f.s); });
+    trio.forEach(p => { const f = findPal(p.id); G.shelves[f.s].splice(f.j, 1); touched.add(f.s); });
     G.busy++;
-    sendHome(trio).then(() => { touched.forEach(revealOn); G.busy--; checkWin(); });
+    sendHome(trio).then(async () => {
+      for (const s of touched) await Promise.all(G.shelves[s].map((p, j) => flip(elOf(p.id), () => slotEl(s, j).appendChild(elOf(p.id)), 0)));
+      touched.forEach(revealTop); markDeep(); G.busy--; checkWin();
+    });
     return true;
   }
 };
+function solve() {
+  let st = G.shelves.map(x => x.map(p => p.k));
+  const seen = new Set(); let nodes = 0;
+  const pure = x => x.every(k => k === x[0]);
+  const key = t => t.map(x => x.join(',')).sort().join('|');
+  function dfs(t, d) {
+    if (t.every(x => !x.length)) return [];
+    if (++nodes > 80000 || d > 220) return null;
+    const k = key(t); if (seen.has(k)) return null; seen.add(k);
+    const ms = [];
+    for (let a = 0; a < t.length; a++) {
+      const A = t[a]; if (!A.length) continue;
+      const top = A[A.length - 1];
+      for (let b = 0; b < t.length; b++) {
+        const B = t[b]; if (b === a || B.length >= 3) continue;
+        if (!B.length && pure(A)) continue;
+        let sc = !B.length ? 20 : pure(B) && B[0] === top ? (B.length === 2 ? 100 : 60) : B[B.length - 1] === top ? 10 : 1;
+        if (pure(A) && A.length > 1) sc -= 40;
+        ms.push([sc, a, b]);
+      }
+    }
+    ms.sort((x, y) => y[0] - x[0]);
+    for (const [, a, b] of ms) {
+      const n = t.map(x => x.slice()); n[b].push(n[a].pop());
+      if (n[b].length === 3 && pure(n[b])) n[b] = [];
+      const r = dfs(n, d + 1);
+      if (r) return [[a, b]].concat(r);
+    }
+    return null;
+  }
+  const okm = m => m && G.shelves[m[0]].length && G.shelves[m[1]].length < 3 && !topOf(m[0]).hidden;
+  if (!G.plan || !G.plan.length || !okm(G.plan[0])) G.plan = dfs(st, 0);
+  const r = G.plan;
+  return r && r.length ? { id: topOf(r[0][0]).id, to: r[0][1] } : null;
+}
 function bestMove() {
-  const vis = [];
-  G.shelves.forEach((sh, s) => sh.forEach((p, j) => { if (p && !p.hidden) vis.push({ p, s }); }));
-  const free = G.shelves.map(sh => sh.filter(x => !x).length);
-  const cnt = (s, k) => G.shelves[s].filter(x => x && !x.hidden && x.k === k).length;
-  let best = null, sc = -1;
-  for (const v of vis) for (let t = 0; t < G.shelves.length; t++) {
-    if (t === v.s || !free[t]) continue;
-    const c = cnt(t, v.p.k), others = 3 - free[t] - c;
-    let score = c === 2 ? 100 : (c === 1 && others === 0) ? 60 : (free[t] === 3) ? 20 : 5;
-    if (G.shelves[v.s].some(x => x && x.hidden)) score += 8;
-    if (cnt(v.s, v.p.k) >= 2) score -= 30;
-    if (score > sc) { sc = score; best = { id: v.p.id, to: t }; }
+  const sv = solve(); if (sv) return sv;
+  let best = null, sc = -1e9;
+  const pure = st => st.every(p => !p.hidden && p.k === st[0].k);
+  for (let a = 0; a < G.shelves.length; a++) {
+    const A = G.shelves[a], p = A[A.length - 1];
+    if (!p || p.hidden) continue;
+    for (let b = 0; b < G.shelves.length; b++) {
+      const B = G.shelves[b];
+      if (b === a || B.length >= 3) continue;
+      let score;
+      if (!B.length) score = pure(A) ? -50 : 20;
+      else if (pure(B) && B[0].k === p.k) score = B.length === 2 ? 100 : 60;
+      else if (B[B.length - 1].k === p.k) score = 10;
+      else score = 1;
+      if (pure(A) && A.length > 1 && !(pure(B) && B.length && B[0].k === p.k)) score -= 40;
+      if (A.length >= 2 && A[A.length - 2].hidden) score += 8;
+      if (score > sc) { sc = score; best = { id: p.id, to: b }; }
+    }
   }
   return best;
 }
@@ -842,7 +916,7 @@ $('gBack').onclick = () => {
 function lose() {
   SND.bad();
   const can = S.coins >= 40;
-  modal(`<div class="ribbon" style="background:#5F7FA3">Waktu habis!</div>${palIco(G.sp.kinds[0], 110)}<p>Masih ada ${G.left} boneka yang belum pulang.</p><div class="acts">${can ? `<button class="btn" id="more">${coinSvg(26)} +30 detik (40 koin)</button>` : ''}<button class="btn${can ? ' ghost' : ''}" id="retry">Coba lagi</button><button class="btn ghost" id="home">Beranda</button></div>`, s => {
+  modal(`<div class="ribbon" style="background:#5F7FA3">Waktu habis!</div>${palIco(G.sp.kinds[0], 90)}<p>Masih ada ${G.left} boneka yang belum pulang.</p><div class="acts">${can ? `<button class="btn" id="more">${coinSvg(26)} +30 detik (40 koin)</button>` : ''}<button class="btn${can ? ' ghost' : ''}" id="retry">Coba lagi</button><button class="btn ghost" id="home">Beranda</button></div>`, s => {
     const m = s.querySelector('#more');
     if (m) m.onclick = () => { S.coins -= 40; save(); closeModal(); G.end = Date.now() + 30000; G.paused = false; startTimerResume(); };
     s.querySelector('#retry').onclick = () => { closeModal(); startLevel(G.L); };
@@ -852,7 +926,7 @@ function lose() {
 function startTimerResume() { const end = G.end; startTimer(); G.end = end; }
 function win() {
   const L = G.L, par = G.sp.pals;
-  const stars = G.moves <= par ? 3 : G.moves <= par * 1.4 ? 2 : 1;
+  const stars = G.moves <= par * 1.3 ? 3 : G.moves <= par * 1.9 ? 2 : 1;
   let coins = stars * 10 * (isSulit(L) ? 2 : 1) * (G.mode === 'tantangan' ? 2 : 1);
   S.coins += coins;
   S.stars[L] = Math.max(S.stars[L] || 0, stars);
@@ -865,10 +939,10 @@ function win() {
   save(); SND.win();
   const h = houseOf(L), inH = ((L - 1) % 10) + 1, end = L >= MAXL;
   modal(`<div class="ribbon">${end ? 'Tamat!' : 'Level ' + L + ' Selesai!'}</div>
-<div class="stars">${starSvg(64, stars >= 1)}${starSvg(84, stars >= 2)}${starSvg(64, stars >= 3)}</div>
+<div class="stars">${starSvg(52, stars >= 1)}${starSvg(68, stars >= 2)}${starSvg(52, stars >= 3)}</div>
 <p>${end ? 'Semua 12 rumah sudah penuh. Kamu menamatkan Puffy Pals Sort!' : G.moves + ' langkah · ' + (inH === 10 ? houseName(h) + ' selesai!' : 'para boneka sudah pulang')}</p>
-${newChar ? `<div style="display:flex;align-items:center;gap:14px;background:#FFF1EE;border-radius:22px;padding:12px 18px;width:100%">${palIco(newChar, 70)}<div style="text-align:left"><b style="font-size:20px">Karakter baru terbuka!</b><br><span style="color:var(--sub)">${CH[newChar][0]} siap bergabung.</span></div></div>` : ''}
-<div class="rw"><div style="background:#FFF6D6">${coinSvg(40)}<div><b>+${coins}</b><span>Koin${gift ? ' · bonus ' + gift : ''}</span></div></div><div style="background:#FFE7EE">${ico('home', 36, '#C2557A')}<div><b>${L}/120</b><span>${houseName(h)} · ${inH}/10</span></div></div></div>
+${newChar ? `<div style="display:flex;align-items:center;gap:12px;background:#FFF1EE;border-radius:20px;padding:10px 16px;width:100%">${palIco(newChar, 56)}<div style="text-align:left"><b style="font-size:16px">Karakter baru terbuka!</b><br><span style="color:var(--sub)">${CH[newChar][0]} siap bergabung.</span></div></div>` : ''}
+<div class="rw"><div style="background:#FFF6D6">${coinSvg(32)}<div><b>+${coins}</b><span>Koin${gift ? ' · bonus ' + gift : ''}</span></div></div><div style="background:#FFE7EE">${ico('home', 30, '#C2557A')}<div><b>${L}/120</b><span>${houseName(h)} · ${inH}/10</span></div></div></div>
 <div class="acts">${end ? '' : `<button class="btn" id="next">Lanjut ke Level ${L + 1}</button>`}<button class="btn ghost" id="home">Beranda</button></div>`, s => {
     const n = s.querySelector('#next'); if (n) n.onclick = () => { closeModal(); startLevel(L + 1); };
     s.querySelector('#home').onclick = () => { closeModal(); G = null; go('home'); };
